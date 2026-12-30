@@ -1,10 +1,11 @@
-<p align="center"><img src="docs/cover.jpg" alt="P5X: лор на русском" width="100%"></p>
+<p align="center"><a href="https://persona-lore-ru.vercel.app/"><img src="docs/cover.jpg" alt="P5X: лор на русском" width="100%"></a></p>
 
 <h1 align="center">P5X: лор на русском</h1>
 
 <p align="center">
 Фанатский сайт о героях <b>Persona 5: The Phantom X</b>.<br>
-Кто они, с кем дружат, с кем враждуют и чем живут между вылазками в Мементос.
+Кто они, с кем дружат, с кем враждуют и чем живут между вылазками в Мементос.<br><br>
+<a href="https://persona-lore-ru.vercel.app/"><b>Открыть сайт: persona-lore-ru.vercel.app</b></a>
 </p>
 
 <p align="center">
@@ -48,7 +49,7 @@
 
 ## Как запустить
 
-Скачайте папку и откройте `index.html` двойным щелчком. Устанавливать и собирать ничего не нужно.
+Проще всего открыть [persona-lore-ru.vercel.app](https://persona-lore-ru.vercel.app/). Чтобы запустить у себя, скачайте папку и откройте `index.html` двойным щелчком. Устанавливать и собирать ничего не нужно.
 
 ## Как устроено
 
