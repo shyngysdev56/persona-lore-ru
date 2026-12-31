@@ -1,0 +1,10 @@
+---
+import Layout from '~/layouts/LayoutP5.astro';
+import Map from '~/components/map/MapP5.svelte';
+import { heroes } from '~/lib/data';
+const ready = [...heroes('p5').keys()];
+---
+<Layout page="map" title="Карта связей" description="Карта связей героев Persona 5 Royal: Фантомные воры, их союзники в Токио и Бархатная комната. Биографии и альбомы на русском.">
+  <h1 class="sr">Карта связей персонажей</h1>
+  <Map client:load ready={ready} />
+</Layout>

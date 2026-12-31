@@ -1,0 +1,30 @@
+---
+import Layout from '~/layouts/LayoutP3.astro';
+import Girls from '~/components/romance/Girls.svelte';
+import Cut from '~/components/ui/Cut.svelte';
+import { GRAPH, heroes } from '~/lib/data';
+import { steps } from '~/lib/link';
+const all = heroes('p3');
+const girls = GRAPH.p3.cast.romance.map(({ id }) => {
+  const p = GRAPH.p3.person(id);
+  const s = all.get(id)?.link;
+  if (!s) throw new Error(`${id}: в списке романов, но самого романа нет`);
+  return { id, name: p.short, age: /^\d+$/.test(p.age) ? p.age : '', when: s.when.split(/[,:.]/)[0]!, ranks: steps(s) };
+});
+---
+<Layout page="romance" title="Романы" crumbs={[['Романы', '/p3/romance/']]} description="Романы в Persona 3 Reload: с кем можно встречаться, когда начинается связь, лучшие ответы по рангам и чем всё заканчивается.">
+  <div class="page">
+    <Cut text="Романы" />
+    <p class="lead">В Persona 3 близкие отношения строятся через связи арканы. У каждой десять рангов, и один вовремя сказанный ответ решает, дружба это или любовь.</p>
+    <ol class="steps">
+      <li><b>Подтяните себя</b><span>Мицуру ждёт отличных оценок, Юкари — обаяния, Фука — храбрости, и всё на высшем уровне. Юко и Тихиро ничего такого не требуют, с них проще начать.</span></li>
+      <li><b>Возьмите нужную Персону</b><span>Если с вами Персона той же арканы, ответы приносят больше очков, и ранги растут быстрее.</span></li>
+      <li><b>Дайте романтический ответ</b><span>Он помечен розовым. Без него признания не будет, останется дружба.</span></li>
+      <li><b>Следите за календарём</b><span>Игра заканчивается в январе. С Юко можно сблизиться уже в апреле, с Айгис — только с 8 января.</span></li>
+    </ol>
+    <h2>С кем возможен роман</h2>
+    <p>Нажмите на сердечко, чтобы добавить героиню в избранное. Пройденные ранги отмечайте в гайде: сайт их запомнит.</p>
+    <Girls client:load girls={girls} base="/p3/" img="/img/p3/" />
+    <p class="note">Здесь все, с кем Макото может встречаться в Reload. Вне отряда это только Юко, Тихиро и прогулки с Элизабет. Романы героини Portable пока не вошли.</p>
+  </div>
+</Layout>

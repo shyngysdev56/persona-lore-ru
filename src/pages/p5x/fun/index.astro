@@ -1,0 +1,21 @@
+---
+import Layout from '~/layouts/LayoutP5X.astro';
+import Next from '~/components/fun/Next.svelte';
+import Cut from '~/components/ui/Cut.svelte';
+import Pic from '~/components/ui/Pic.svelte';
+import { birthdays } from '~/components/pages/born';
+const { born } = birthdays();
+const games = [
+  ['test', 'motoha-thief', 'Кто ты из воров', 'Восемь вопросов и семь масок'],
+  ['letter', 'wonder-thief', 'Письмо-вызов', 'Составьте своё и сохраните картинкой'],
+  ['days', 'ichigo', 'Дни рождения', 'Весь год по месяцам'],
+];
+---
+<Layout page="fun" title="Развлечения" crumbs={[['Развлечения', '/p5x/fun/']]} description="Тест «Кто ты из воров», конструктор письма-вызова и календарь дней рождения героев Persona 5: The Phantom X.">
+  <div class="page">
+    <Cut text="Развлечения" />
+    <p class="lead">Передышка между дворцами.</p>
+    <ul class="games">{games.map(([to, pic, name, text]) => <li><a href={`/p5x/fun/${to}/`}><span class="still"><Pic src={`/img/hero/${pic}`} alt="" eager /></span><b>{name}</b><em>{text}</em></a></li>)}</ul>
+    <Next client:load born={born} />
+  </div>
+</Layout>

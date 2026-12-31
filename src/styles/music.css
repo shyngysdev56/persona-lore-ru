@@ -1,0 +1,36 @@
+/* Кнопки «Музыка» и LOFI и плеер под ними. Берут краски части; у входа в серию они свои. */
+#music,.lofi{--mb:var(--ink,#070c28);--mp:var(--paper,#dfe6ff);--ma:var(--red,#3a55c8);--mc:var(--coal,#101c63);--md:var(--dim,#b9c4f0);--mf:var(--slim,Forum,serif);--cut:polygon(4% 0,100% 7%,96% 100%,0 91%)}
+#music{font:400 16px/1.4 Golos,system-ui,sans-serif;color:#fff}
+#music *{box-sizing:border-box}:where(#music) :is(h2,p,ol){margin:0;padding:0;list-style:none}
+:where(#music,.lofi) button{border:0;margin:0;color:inherit;font:inherit;cursor:pointer;background:none}
+:where(#music) :is(button,a,input):focus-visible,#music .mus-add:focus-within{outline:3px solid var(--gold,#e8c987);outline-offset:-3px}#music .mus:focus{outline:0}
+#music svg,.lofi svg{fill:currentColor;display:block}:is(#music,.lofi) .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mus-pair{position:fixed;z-index:25;right:14px;bottom:14px;display:flex;gap:6px}
+.mus-pair>*{display:flex;align-items:center;gap:9px;min-height:48px;padding:8px 20px 9px 16px;background:var(--ma);color:#fff;font:400 24px/1 var(--mf);text-decoration:none;clip-path:var(--cut);transition:translate .2s,background-color .2s}
+.mus-lofi{background:var(--mp);color:var(--mb);padding:8px 18px 9px;letter-spacing:.04em}
+.mus-pair>:hover{background:var(--mp);color:var(--mb)}.mus-pair>.mus-lofi:hover{background:var(--ma);color:#fff}.move .mus-pair>:hover{translate:0 -4px}
+.mus-eq{display:flex;align-items:flex-end;gap:3px;width:22px;height:20px;padding-left:2px}.mus-eq b{flex:1;height:45%;background:currentColor}.mus-eq b:nth-child(2){height:90%}.mus-eq b:nth-child(3){height:65%}
+.move .mus-eq b{animation:eq .9s ease-in-out infinite alternate;transform-origin:0 100%}.move .mus-eq b:nth-child(2){animation-duration:.7s}.move .mus-eq b:nth-child(3){animation-duration:1.1s}@keyframes eq{from{transform:scaleY(.35)}}
+.mus{position:fixed;z-index:40;right:12px;bottom:72px;width:min(380px,calc(100vw - 16px));max-height:calc(100dvh - 84px);display:flex;flex-direction:column;background:var(--mb);color:var(--mp);border:3px solid var(--mp);view-transition-name:music}
+.mus[hidden]{display:none}
+.mus header{display:flex;align-items:stretch;background:var(--mp);color:var(--mb);flex:none}.mus header h2{flex:1;min-width:0;padding:9px 12px 8px;font:400 25px/1.1 var(--mf)}
+.mus header button{width:48px;min-height:44px;font-weight:600;font-size:15px}.mus header button:hover{background:var(--ma);color:#fff}
+.tape{padding:12px 14px 8px;display:grid;gap:4px;flex:none}.tape-what{display:grid}.tape-what b{font:400 24px/1.15 var(--mf)}.tape-what span{font-size:15px;color:var(--md)}
+.tape-time{display:flex;align-items:center;gap:10px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--md)}
+.tape input{appearance:none;-webkit-appearance:none;flex:1;min-width:0;width:100%;height:32px;margin:0;background:linear-gradient(var(--mp),var(--mp)) 0/var(--p,0%) 5px no-repeat,linear-gradient(color-mix(in srgb,var(--mp) 28%,#0000) 0 0) 0/100% 5px no-repeat;cursor:pointer}
+.tape input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:20px;background:var(--mp);transform:skewX(-12deg)}.tape input::-moz-range-thumb{width:10px;height:20px;border:0;border-radius:0;background:var(--mp);transform:skewX(-12deg)}.tape input::-moz-range-track{background:none}
+.mus-bar{display:flex;align-items:center;gap:4px;margin-left:-8px}.mus-bar button{width:46px;height:46px;display:grid;place-items:center;flex:none}.mus-bar button:hover{background:var(--mc)}.mus-bar .big{background:var(--ma);color:#fff}.mus-bar .big:hover{background:var(--mp);color:var(--mb)}
+.mus-bar label{flex:1;margin-left:12px;display:flex;align-items:center;gap:8px;min-width:0}.mus-bar label svg{flex:none}
+.mus-bad{padding:10px 14px;background:#ffd23f;color:#000;font-size:15px;flex:none}
+.mus-list{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:0 0 12px;border-top:1px solid var(--line,#3a55c8)}
+.mus-parts{display:flex;position:sticky;top:0;background:var(--mc);z-index:1}.mus-parts button{flex:1;min-height:46px;font:400 21px/1 var(--mf)}.mus-parts button:hover,.mus-parts button[aria-pressed=true]{background:var(--ma);color:#fff}
+.mus-name{padding:12px 14px 4px;font:400 24px/1.1 var(--mf)}.mus-note{padding:6px 14px;font-size:14px;color:var(--md)}
+.mus-add{display:block;width:fit-content;margin:8px 14px 4px;padding:12px 20px 13px;background:var(--ma);color:#fff;font-weight:600;clip-path:var(--cut);cursor:pointer}.mus-add:hover{background:var(--mp);color:var(--mb)}
+.mus-list li{display:flex}.mus-song{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;text-align:left;padding:10px 14px}.mus-song:hover,.mus-del:hover{background:var(--mc)}.mus-song b{font-weight:600;line-height:1.25;overflow-wrap:anywhere}.mus-song span{grid-row:2;font-size:15px;color:var(--md)}.mus-song small{font-size:14px;color:var(--md);font-variant-numeric:tabular-nums}
+.mus-list .on{background:var(--mp);color:var(--mb)}.mus-list .on :is(span,small){color:inherit}.mus-del{width:48px;flex:none}
+@media (max-width:760px){.mus{right:8px;bottom:64px;max-height:calc(100dvh - 76px)}.mus-pair{right:8px;bottom:8px}.mus-pair>*{font-size:21px}}
+/* Широкий экран: пара стоит в шапке справа, плеер раскрывается под ней. */
+@media (min-width:1360px){[data-part] .top{padding-right:calc(var(--pair,250px) + 34px)}[data-part] #music .mus-pair{top:10px;right:20px;bottom:auto}[data-part] #music .mus{top:80px;right:20px;bottom:auto;max-height:calc(100dvh - 92px)}}
+@media (min-width:1360px) and (max-width:1719px){[data-part] .top{--pair:136px;gap:8px 14px}[data-part] .logo span,[data-part] #music .mus-open span{display:none}[data-part] #music .mus-open{padding:8px 13px 9px}[data-part] nav.main a{padding-inline:13px}}
+@media print{#music{display:none}}
+footer{padding-bottom:76px!important}

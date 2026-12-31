@@ -1,0 +1,10 @@
+---
+import Layout from '~/layouts/LayoutP4.astro';
+import Map from '~/components/map/MapP4.svelte';
+import { heroes } from '~/lib/data';
+const ready = [...heroes('p4').keys()];
+---
+<Layout page="map" title="Карта связей" description="Карта связей героев Persona 4 Golden: Команда расследования, семья Додзима и жители Инабы. Биографии и альбомы на русском.">
+  <h1 class="sr">Карта связей персонажей</h1>
+  <Map client:load ready={ready} />
+</Layout>

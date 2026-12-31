@@ -1,0 +1,20 @@
+---
+import Layout from '~/layouts/LayoutP5X.astro';
+import Couples from '~/components/hero/Couples.svelte';
+import Cut from '~/components/ui/Cut.svelte';
+import { GRAPH } from '~/lib/data';
+import { pairSlug } from '~/lib/graph';
+const { cast } = GRAPH.p5x;
+const seen = new Set<string>();
+/** Одна карточка на пару. Просто «вместе в команде» — это не история, такие пропускаем. */
+const couples = cast.links
+  .filter((l) => l.text !== 'Вместе входят в состав Фантомных воров.' && !seen.has(l.a + l.b) && seen.add(l.a + l.b))
+  .map((l) => ({ a: l.a, b: l.b, type: l.type, spoiler: !!l.spoiler, name: `${GRAPH.p5x.person(l.a).short} и ${GRAPH.p5x.person(l.b).short}`, href: `/p5x/pair/${pairSlug(l.a, l.b)}/` }));
+---
+<Layout page="pairs" nav="map" title="Пары" crumbs={[['Пары', '/p5x/pair/']]} description="Пары героев Persona 5: The Phantom X: что каждый думает о другом и в какой главе это случилось.">
+  <div class="page duets">
+    <Cut text="Пары" />
+    <p class="lead">Двое на одной странице: что каждый думает о другом и в какой главе это случилось.</p>
+    <Couples client:load img="/img/" types={cast.linkTypes} couples={couples} />
+  </div>
+</Layout>

@@ -1,0 +1,10 @@
+---
+import Layout from '~/layouts/LayoutP5X.astro';
+import HeroesPage from '~/components/pages/HeroesPage.astro';
+import { heroes } from '~/lib/data';
+import { plural } from '~/lib/text';
+const n = heroes('p5x').size;
+---
+<Layout page="heroes" title="Персонажи" crumbs={[['Персонажи', '/p5x/heroes/']]} description={`${plural(n, 'герой', 'героя', 'героев')} Persona 5: The Phantom X на русском: Фантомные воры, жители Токио, Бархатная комната и противники.`}>
+  <HeroesPage part="p5x" lead={`${plural(n, 'герой', 'героя', 'героев')}: биографии, связи и альбомы. Сюжетные повороты скрыты, пока вы сами их не откроете.`} />
+</Layout>

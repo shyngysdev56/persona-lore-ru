@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://persona-lore-ru.vercel.app/sitemap-index.xml
+Sitemap: https://persona-lore-ru.vercel.app/en/sitemap-index.xml

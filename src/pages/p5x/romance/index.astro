@@ -1,0 +1,31 @@
+---
+import Layout from '~/layouts/LayoutP5X.astro';
+import Girls from '~/components/romance/Girls.svelte';
+import Cut from '~/components/ui/Cut.svelte';
+import { GRAPH, heroes } from '~/lib/data';
+import { trait } from '~/lib/romance';
+const all = heroes('p5x');
+const girls = GRAPH.p5x.cast.romance.map(({ id }) => {
+  const p = GRAPH.p5x.person(id);
+  const s = all.get(id)?.synergy;
+  if (!s) throw new Error(`${id}: в списке романов, но самого романа нет`);
+  return { id, name: p.name, age: p.age, when: `${s.when}, ${trait(s.stat)}`, ranks: s.ranks.length };
+});
+---
+<Layout page="romance" title="Романы" crumbs={[['Романы', '/p5x/romance/']]} description="Романы в Persona 5: The Phantom X: с кем можно встречаться, лучшие ответы по рангам, подарки и свидания.">
+  <div class="page">
+    <Cut text="Романы" />
+    <p class="lead">В игре отношения называются синергией. У каждой героини 20 рангов, и на 15-м вы решаете, кем станете друг другу: близкими друзьями или «родственными душами».</p>
+    <ol class="steps">
+      <li><b>Познакомьтесь</b><span>Пройдите побочное задание героини. После него она появляется в городе.</span></li>
+      <li><b>Подтяните характер</b><span>Чтобы история шла дальше, нужен уровень одной из черт Вандера: знаний, доброты, мастерства и так далее.</span></li>
+      <li><b>Проводите время вместе</b><span>Очки дают ответы, прогулки и подарки. Любимый подарок в первый раз ценится вдвое.</span></li>
+      <li><b>Признайтесь на <span class="nb">15-м</span> ранге</b><span>Один ответ ведёт к дружбе, другой — к роману. От него зависят дальнейшие сцены и награды.</span></li>
+      <li><b>Передумали?</b><span>Предмет Turnaround Ticket позволяет вернуться к выбору.</span></li>
+    </ol>
+    <h2>С кем возможен роман</h2>
+    <p>Нажмите на сердечко, чтобы добавить героиню в избранное. Пройденные ранги отмечайте в гайде: сайт их запомнит.</p>
+    <Girls client:load girls={girls} />
+    <p class="note">Список собран по вики. «Родственных душ» может быть несколько, но на День святого Валентина за это придётся отвечать перед всеми сразу.</p>
+  </div>
+</Layout>

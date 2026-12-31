@@ -1,0 +1,66 @@
+@font-face{font-family:Golos;src:url(../assets/fonts/golos-cyrillic.woff2) format("woff2");font-weight:400 800;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Golos;src:url(../assets/fonts/golos-latin.woff2) format("woff2");font-weight:400 800;unicode-range:U+0000-00FF,U+2000-206F,U+20AC;font-display:swap}
+@font-face{font-family:Sofia;src:url(../assets/fonts/sofia-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Sofia;src:url(../assets/fonts/sofia-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Jost;src:url(../assets/fonts/jost-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Jost;src:url(../assets/fonts/jost-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Rounded;src:url(../assets/fonts/rounded-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Rounded;src:url(../assets/fonts/rounded-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Fira;src:url(../assets/fonts/fira-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Fira;src:url(../assets/fonts/fira-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+/* Сцена во весь экран. Краски и шрифт у каждой части свои. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0a0a12;overflow:hidden;color-scheme:dark}
+main{height:100%}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}noscript p{padding:40px;color:#fff;font:18px/1.5 system-ui}noscript a{color:inherit}
+.lofi{--ink:#0b0b0b;--red:#d4001a;--paper:#f5f2ea;--coal:#242020;--line:#4a4242;--dim:#cfc9bc;--slim:Fira,"Arial Narrow",sans-serif;--out:cubic-bezier(.16,1,.3,1);--plate:polygon(0 9%,99% 0,100% 88%,1.500% 100%);
+position:fixed;inset:0;overflow:clip;color:var(--paper);font:400 16px/1.45 Golos,system-ui,sans-serif;user-select:none}
+.lofi[data-look=p3]{--ink:#04102f;--red:#1666ea;--paper:#eaf8ff;--coal:#0a1d52;--line:#27468f;--dim:#b9d3f4;--slim:Jost,"Century Gothic",sans-serif;--plate:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.lofi[data-look=p4]{--ink:#1a1306;--red:#bd4308;--paper:#fff8dc;--coal:#2b210d;--line:#594823;--dim:#e2d4a9;--slim:Rounded,"Arial Rounded MT Bold",Golos,sans-serif;--plate:none}
+.lofi[data-look=p5x]{--ink:#0a0a0a;--red:#d9000d;--paper:#f4f0e6;--coal:#1c1c1c;--line:#3a3a3a;--dim:#cbc6ba;--slim:Sofia,"Arial Narrow",sans-serif}
+:where(.lofi) :is(h2,p,ul,ol){margin:0;padding:0;list-style:none}.lofi [hidden]{display:none!important}
+.lofi :focus-visible{outline:3px solid #ffd23f;outline-offset:2px}.lofi a{color:inherit;text-underline-offset:3px}
+.lofi-stage{position:absolute;inset:-16px;transition:transform .5s ease-out;background:#0a0a12 center/cover no-repeat}
+.lofi-stage picture,.lofi-stage canvas{position:absolute;inset:0;width:100%;height:100%}.lofi-stage picture{opacity:0}.lofi-stage picture.in{opacity:1}
+.lofi-stage img{display:block;width:100%;height:100%;object-fit:cover}.lofi-stage canvas{pointer-events:none}
+.move .lofi-stage picture{transition:opacity 1.2s}.move .lofi-stage picture:only-of-type{transition-duration:.4s}.move .lofi-stage img{animation:lofi-in 40s ease-in-out infinite alternate}@keyframes lofi-in{from{scale:1.001}to{scale:1.06}}
+/* Тени сверху и снизу: на них читается белый текст над любым артом. */
+.lofi::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#05060fb3,#05060f00 22%),linear-gradient(0deg,#05060fe6,#05060fb8 24%,#05060f00 56%);transition:opacity .5s}
+.lofi>:not(.lofi-stage){z-index:1}.lofi::after{z-index:0}
+.lofi-top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:20px 28px}
+.lofi-clock{display:grid;min-width:0;text-shadow:0 2px 14px #000a}.lofi-clock time{font:400 clamp(52px,6.2vw,104px)/.95 var(--slim);font-variant-numeric:tabular-nums}.lofi-clock span{font-size:17px;font-weight:600;padding-left:4px}.lofi-clock span::first-letter{text-transform:uppercase}
+[data-look=p3] :is(.lofi-clock time,.lofi-who h2){font-style:italic;font-weight:500}
+.lofi-acts{flex:none;display:flex;gap:6px;align-items:center}.lofi-acts>*{min-width:48px;height:48px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 82%,#0000);clip-path:var(--plate);color:var(--paper)}.lofi-acts>:hover{background:var(--red);color:#fff}
+.lofi-acts .lofi-out{padding:0 22px 2px;font:400 22px/1 var(--slim);text-decoration:none;background:var(--red);color:#fff}.lofi-acts .lofi-out:hover{background:var(--paper);color:var(--ink)}
+.lofi-who{position:absolute;left:28px;bottom:176px;max-width:min(620px,calc(100vw - 56px))}
+.lofi-who h2{width:fit-content;font:400 clamp(38px,4.200vw,66px)/1 var(--slim);background:var(--red);color:#fff;padding:.12em .42em .18em .3em;margin-left:-6px;clip-path:var(--plate)}[data-look=p4] :is(.lofi-who h2,.lofi-acts>*,.lofi-tools button,.lofi-btn){border-radius:16px}[data-look=p4] .lofi-who h2{background:#ffd900;color:#1a1306;font-size:clamp(30px,3.200vw,52px)}
+.lofi-who .act{margin-top:12px;font-size:clamp(20px,1.600vw,26px);font-weight:600;line-height:1.3}.lofi-who a{white-space:nowrap}.lofi-who .life{margin-top:6px;font-size:16px;color:var(--dim)}
+.move .lofi-who>*{animation:lofi-say .6s var(--out) backwards}.move .lofi-who .act{animation-delay:.08s}.move .lofi-who .life{animation-delay:.16s}@keyframes lofi-say{from{transform:translateX(-60px);opacity:0}}
+.lofi-desk{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr) auto;gap:24px;align-items:end;padding:0 28px 22px}
+.lofi .tape{padding:0}.lofi .tape-what b{font-size:22px}
+.lofi-strip{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;padding:6px;justify-self:center;max-width:100%;position:relative}
+.shelf{display:grid;grid-template-columns:repeat(3,auto);gap:4px 6px;flex:none}.shelf b{grid-column:1/-1;font:400 17px/1 var(--slim)}
+.shelf button{padding:0;display:block;opacity:.72;box-shadow:inset 0 0 0 1px #fff3;outline-offset:3px}.shelf img{display:block;width:clamp(64px,4.6vw,108px);height:auto}.shelf button:hover{opacity:1}.shelf [aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--paper)}.move .shelf button{transition:opacity .2s,translate .2s}.move .shelf button:hover{translate:0 -4px}
+.lofi-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lofi-tools button{min-height:46px;padding:6px 18px 8px;font:400 21px/1 var(--slim);background:color-mix(in srgb,var(--ink) 82%,#0000);clip-path:var(--plate);display:flex;align-items:center;justify-content:center;gap:8px}
+.lofi-tools button:hover{background:var(--coal)}.lofi-tools [aria-expanded=true]{background:var(--paper);color:var(--ink)}.lofi-tools i{font:600 13px/20px Golos;min-width:20px;border-radius:10px;background:var(--red);color:#fff;text-align:center}
+.lofi-panel{position:absolute;right:28px;bottom:150px;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 250px);display:flex;flex-direction:column;background:var(--ink);border:3px solid var(--paper);user-select:text}[data-look=p4] .lofi-panel{border-radius:22px;overflow:hidden}
+.lofi-panel>header{display:flex;background:var(--paper);color:var(--ink);flex:none}.lofi-panel h2{flex:1;padding:8px 14px;font:400 25px/1.15 var(--slim)}.lofi-panel>header button{width:48px;min-height:44px}.lofi-panel>header button:hover{background:var(--red);color:#fff}
+.lofi-panel .mus-list{border-top:0}
+.lofi-btn{min-height:44px;padding:8px 16px;background:var(--coal);font-weight:600;font-size:15px}.lofi-btn:hover{background:var(--line)}.lofi-btn.main,.lofi-btn[aria-pressed=true]{background:var(--red);color:#fff}.lofi-btn.main:hover{background:var(--paper);color:var(--ink)}
+.sounds{padding:12px 16px 16px;display:grid;gap:4px}.sounds label{display:grid;grid-template-columns:92px 1fr;align-items:center}.sounds p{font-size:15px;color:var(--dim)}.sounds .lofi-btn{margin-top:8px}
+.sounds input{appearance:none;-webkit-appearance:none;width:100%;height:40px;margin:0;background:linear-gradient(var(--paper),var(--paper)) 0/var(--p,0%) 5px no-repeat,linear-gradient(color-mix(in srgb,var(--paper) 28%,#0000) 0 0) 0/100% 5px no-repeat;cursor:pointer}
+.sounds input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:22px;background:var(--paper);transform:skewX(-12deg)}.sounds input::-moz-range-thumb{width:12px;height:22px;border:0;border-radius:0;background:var(--paper);transform:skewX(-12deg)}
+.timer{padding:14px 16px 18px;display:grid;gap:10px;justify-items:center;text-align:center}.timer .what{font-weight:600}.timer .big{font:400 88px/.9 var(--slim);font-variant-numeric:tabular-nums}.timer .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.timer progress{appearance:none;width:100%;height:6px;border:0;background:var(--line)}.timer progress::-webkit-progress-bar{background:var(--line)}.timer progress::-webkit-progress-value{background:var(--red)}.timer progress::-moz-progress-bar{background:var(--red)}
+.tasks{padding:14px 16px;overflow-y:auto;min-height:0}.tasks form{display:flex;gap:6px}.tasks [type=text]{flex:1;min-width:0;height:44px;padding:0 12px;border:0;background:var(--coal);color:inherit;font:inherit}.tasks ::placeholder{color:var(--dim)}
+.tasks ul{margin-top:10px}.tasks li{display:flex;align-items:center;border-bottom:1px solid var(--line)}.tasks li label{flex:1;min-width:0;display:flex;gap:10px;padding:11px 0;cursor:pointer;overflow-wrap:anywhere}.tasks [type=checkbox]{width:20px;height:20px;margin:1px 0;accent-color:var(--red);flex:none}.tasks :checked+span{text-decoration:line-through;color:var(--dim)}.tasks li button{width:44px;height:44px;flex:none}.tasks li button:hover{background:var(--red)}.tasks .none{border:0;padding:8px 0;color:var(--dim);font-size:15px}
+/* Спрятанные кнопки: остаётся сцена, часы и глаз, который всё вернёт. */
+.move .lofi>*{transition:opacity .4s}.bare :is(.lofi-who,.lofi-desk){opacity:0;visibility:hidden}.bare .lofi-acts>:not(:first-child){display:none}.bare .lofi-acts button{opacity:.35}.bare .lofi-acts button:is(:hover,:focus-visible){opacity:1}.lofi.bare::after{opacity:.45}
+@media (max-width:1400px){.lofi-desk{gap:18px;grid-template-columns:minmax(240px,280px) minmax(0,1fr) auto}.lofi-strip{justify-self:stretch}.lofi-strip::before,.lofi-strip::after{content:"";margin:auto}}
+@media (max-width:900px){.lofi-top{padding:14px}.lofi-clock time{font-size:46px}.lofi-clock span{font-size:14px}.lofi-acts{gap:4px}.lofi-acts>*{min-width:44px;height:44px}.lofi-acts .lofi-out{padding:0 12px 2px;font-size:19px}
+.lofi::after{background:linear-gradient(#05060fb3,#05060f00 20%),linear-gradient(0deg,#05060ff2,#05060fd9 44%,#05060f00 74%)}
+.lofi-desk{grid-template-columns:minmax(0,1fr);gap:8px;padding:0 14px max(12px,env(safe-area-inset-bottom))}.lofi-strip{order:-1;margin:0 -14px;padding:6px 14px}.shelf img{width:74px}.lofi-tools{grid-template-columns:repeat(4,1fr)}.lofi-tools button{padding:6px 4px 8px;font-size:18px}
+.lofi-who{left:14px;bottom:308px;max-width:calc(100vw - 28px)}.lofi-who h2{font-size:34px;margin-left:0}.lofi-who .act{font-size:18px;margin-top:8px}.lofi-who .life{font-size:15px}
+.lofi-panel{right:12px;bottom:74px;max-height:calc(100dvh - 150px)}}
+@media (max-width:480px){.lofi-clock time{font-size:38px}[data-look=p4] .lofi-clock time{font-size:31px}.lofi-clock span{white-space:nowrap}}
+@media (max-height:640px) and (min-width:901px){.lofi-who .life{display:none}.lofi-panel{bottom:140px;max-height:calc(100dvh - 160px)}}
+@media (max-height:520px){.lofi-who,.lofi-strip{display:none}}

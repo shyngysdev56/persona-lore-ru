@@ -1,0 +1,19 @@
+---
+import Layout from '~/layouts/LayoutP5X.astro';
+import { HOME } from '~/lib/lang';
+import Cut from '~/components/ui/Cut.svelte';
+---
+<Layout page="lost" nav="" title="Страница не нашлась" noindex description="Такой страницы на сайте нет.">
+  <div class="page text">
+    <Cut text="Пропала без следа" />
+    <p class="lead">Такой страницы нет. Возможно, адрес изменился или в нём опечатка.</p>
+    <p class="acts"><a class="btn" href="/p5x/">Карта связей P5X</a><a class="btn ghost" href={HOME} data-astro-reload>Все части Persona</a></p>
+  </div>
+  <script>
+    /* У незнакомых друг с другом героев страницы пары нет: показываем их на карте. */
+    const [, en, a, b] = /^(\/en)?(?:\/p5x\/pair\/([a-z]+)-([a-z]+)\/?$)?/.exec(location.pathname)!;
+    if (a) location.replace(`${en ?? ''}/p5x/#${a}/${b}`);
+    /* Сервер на любой неверный адрес отдаёт русскую страницу: из английской версии ведём на её собственную. */
+    else if (en && document.documentElement.lang === 'ru') location.replace('/en/404.html');
+  </script>
+</Layout>

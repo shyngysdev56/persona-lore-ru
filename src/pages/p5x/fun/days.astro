@@ -1,0 +1,24 @@
+---
+import Layout from '~/layouts/LayoutP5X.astro';
+import Next from '~/components/fun/Next.svelte';
+import Cut from '~/components/ui/Cut.svelte';
+import Face from '~/components/ui/Face.svelte';
+import { birthdays } from '~/components/pages/born';
+const { born, unknown } = birthdays();
+const NAMES = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const year = NAMES.map((name, m) => ({ name, m, list: born.filter((b) => b.month === m) }));
+---
+<Layout page="play" nav="fun" title="Дни рождения" crumbs={[['Развлечения', '/p5x/fun/'], ['Дни рождения', '/p5x/fun/days/']]} description="Дни рождения героев Persona 5: The Phantom X по месяцам, со знаками зодиака.">
+  <div class="page play">
+    <a class="back" href="/p5x/fun/">← Все развлечения</a>
+    <Cut text="Дни рождения" />
+    <p class="lead">Кого и когда поздравлять.</p>
+    <Next client:load born={born} />
+    <ol class="year">
+      {year.map(({ name, m, list }) => (
+        <li data-month={m}><h2>{name}</h2>{list.length ? <ul>{list.map((x) => <li><a href={`/p5x/hero/${x.id}/`}><b>{x.day}</b><Face img="/img/" id={x.id} size={48} /><span>{x.short}<small>{x.sign}</small></span></a></li>)}</ul> : <p class="none">Никого</p>}</li>
+      ))}
+    </ol>
+    <p class="note">Дата неизвестна: {unknown.join(', ')}.</p>
+  </div>
+</Layout>

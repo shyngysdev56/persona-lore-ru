@@ -1,0 +1,129 @@
+@font-face{font-family:Forum;src:url(../assets/fonts/forum-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Forum;src:url(../assets/fonts/forum-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Golos;src:url(../assets/fonts/golos-cyrillic.woff2) format("woff2");font-weight:400 800;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Golos;src:url(../assets/fonts/golos-latin.woff2) format("woff2");font-weight:400 800;unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+:root{--out:cubic-bezier(.16,1,.3,1);--gold:#e8c987;--pale:#dfe6ff;color-scheme:dark}
+*{box-sizing:border-box}html{scrollbar-color:#3a55c8 #070c28}
+/* бархат: складки занавеса и тёмный пол */
+/* Весь экран помещается в окно без прокрутки: шапка постоянной высоты, двери берут остальное. */
+body{margin:0;height:100dvh;min-height:360px;display:flex;flex-direction:column;overflow-x:hidden;color:#fff;font:400 17px/1.5 Golos,system-ui,sans-serif;--side:clamp(14px,1.7vw,40px);
+background:linear-gradient(#0000 0 calc(100% - 150px),#050920 calc(100% - 150px)),linear-gradient(#070c2899,#0000 30% 55%,#070c28aa),repeating-linear-gradient(90deg,#101c63 0,#2238a6 26px,#16267f 44px,#0b1450 66px,#1a2c8e 84px,#101c63 104px)}
+h1,p,ol{margin:0;padding:0;list-style:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;padding:0 var(--side)}
+main>header{--top:222px;flex:none;height:var(--top);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+header>div:first-child{align-self:center}
+h1{font:400 clamp(42px,4.2vw,80px)/1 Forum,serif;color:var(--gold);text-wrap:balance}
+header p{font-size:18px;margin-top:8px;color:var(--pale)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tools button{padding:9px 16px;border:2px solid var(--gold);background:none;color:var(--gold);font:600 15px/1.2 Golos,sans-serif;cursor:pointer}.tools button:hover,.pick [aria-pressed=true],.pick [aria-current]{background:var(--gold);color:#101a55}
+.pick{display:flex;align-items:stretch;border:2px solid var(--gold);color:var(--gold);font:600 15px/1.2 Golos,sans-serif}.pick span{padding:9px 8px 9px 12px;color:var(--pale)}.pick button,.pick a{padding:9px 11px;border:0;color:inherit;text-decoration:none}.pick a:hover{background:var(--gold);color:#101a55}.pick :focus-visible{outline-offset:-4px}.pick [aria-pressed=true]:focus-visible,.pick [aria-current]:focus-visible{outline-color:#101a55}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* хозяин выглядывает из-за дверей; справа от него всегда свободно место для плеера */
+.igor{display:block;height:calc(var(--top) - 26px);width:auto;margin:0 clamp(430px,34vw,640px) -14px 0;pointer-events:none}
+.doors{--gap:clamp(8px,1vw,20px);--n:6;position:relative;flex:1;min-height:0;display:grid;gap:var(--gap);grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+.door{min-width:0;min-height:0;container-type:inline-size}
+.door>*{position:relative;height:100%;display:flex;flex-direction:column;color:inherit;text-decoration:none;outline:0}
+.frame{flex:1;min-height:0;position:relative;background:radial-gradient(circle at 50% 60%,#fff,#ffe9a8 30%,#3a55c8);border:6px solid var(--gold);border-bottom:0;border-radius:50% 50% 0 0/17% 17% 0 0;overflow:hidden;perspective:1100px;box-shadow:0 18px 40px #02051699}
+.leaf{position:absolute;inset:0;transform-origin:0 50%;backface-visibility:hidden}
+/* края вокруг высокой картинки: она же, размытая */
+.leaf::before{content:"";position:absolute;inset:-40px;background:var(--bg) 50%/cover;filter:blur(20px) saturate(1.7) brightness(.95)}
+/* Картинка всегда в своих пропорциях: закрытая дверь показывает середину, раскрытая — всё. */
+.art{position:absolute;top:0;left:50%;height:100%;aspect-ratio:var(--r);transform:translateX(-50%) scale(var(--k,1));transform-origin:50% 45%;box-shadow:0 0 50px #050920b0}
+.art img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.knob{position:absolute;right:5%;top:62%;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #00000055}
+.cap{flex:none;height:74px;padding-top:9px;display:grid;grid-template-columns:auto auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-content:start;white-space:nowrap;overflow:clip;overflow-clip-margin:4px}
+.door b{grid-column:1/3;font:400 clamp(21px,1.55vw,30px)/1.15 Forum,serif;overflow:hidden;text-overflow:ellipsis}.door em{font-style:normal;color:var(--gold);font-size:15px}
+.about{font-size:15px;color:var(--pale);overflow:hidden;text-overflow:ellipsis}
+.door strong{grid-area:1/3/3/4;place-self:center end;font-weight:600;font-size:15px;color:#aab6ea}
+.door a strong{background:var(--gold);color:#101a55;padding:8px 20px}
+/* в узкой двери пояснение не помещается: остаются название и год */
+@container (max-width:400px){.door .about{display:none}.door.on .cap{column-gap:8px}.door a strong{padding:8px 14px}}
+/* пояснение и «Войти» помещаются только под раскрытой дверью */
+.door:not(.on) :is(.about,strong){display:none}.door:not(.on) b{grid-column:1/4}.door.p5x b{font-size:clamp(16px,1.2vw,24px);line-height:1.43}.p5x.on em{display:none}
+.door.on b{grid-column:1}.door.on em{grid-area:1/2;align-self:center}.door.on .about{grid-area:2/1/3/3}.door.on .cap{grid-template-columns:auto minmax(0,1fr) auto}
+.doors:has(.on) .door:not(.on) .cap{opacity:0}
+.door div .leaf{filter:brightness(.86)}.door.on .leaf{filter:none}
+.door a:is(:hover,:focus-visible) b{color:var(--gold)}
+.door a:focus-visible .frame{outline:3px solid #fff;outline-offset:-10px}
+.door.on .frame{border-radius:20px 20px 0 0}.door.on .knob{opacity:0}
+.move .doors{transition:grid-template-columns .5s var(--out)}.move .frame{transition:border-radius .5s var(--out)}.move .cap{transition:opacity .2s}.move .art{transition:transform .5s var(--out)}
+body>footer{flex:none;padding:0 var(--side) 9px!important;font-size:13px;line-height:1.35;color:#a9b4e2}
+
+/* уход в другую часть: у каждой свой занавес */
+.flood{position:fixed;inset:-24vh 0 -4vh;z-index:9;visibility:hidden;pointer-events:none}
+.to-p3 .flood{visibility:visible;background:linear-gradient(#29b3f4,#0b3fae 45%);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60C200-20 400-20 600 60S1000 140 1200 60V120H0Z'/%3E%3C/svg%3E") 0 0/100% 18vh no-repeat,linear-gradient(#000,#000) 0 17.8vh/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60C200-20 400-20 600 60S1000 140 1200 60V120H0Z'/%3E%3C/svg%3E") 0 0/100% 18vh no-repeat,linear-gradient(#000,#000) 0 17.8vh/100% 100% no-repeat;animation:rise .75s cubic-bezier(.5,0,.2,1) .18s both}
+.to-p5x .flood{visibility:visible;inset:-2vh -40vw;background:#d9000d;clip-path:polygon(14% 0,100% 0,90% 44%,96% 50%,84% 100%,0 100%,8% 52%,4% 46%);animation:cut .5s cubic-bezier(.6,0,.2,1) .18s both}
+.to-p4 .flood{visibility:visible;inset:0;background:linear-gradient(#0000 calc(50% - 40px),#f26a1b 0 calc(50% - 20px),#e5352b 0 50%,#2f8f4e 0 calc(50% + 20px),#1f6fc2 0 calc(50% + 40px),#0000 0),#ffd900;animation:tune .5s cubic-bezier(.6,0,.2,1) .18s both}
+.to-p5 .flood{visibility:visible;inset:0;background:#d4001a;animation:iris .5s cubic-bezier(.6,0,.2,1) .18s both}
+@keyframes iris{from{clip-path:polygon(calc(50% + -0.0vmax) calc(50% + -0.0vmax),calc(50% + -0.0vmax) calc(50% + -0.0vmax),calc(50% + 0.0vmax) calc(50% + -0.0vmax),calc(50% + 0.0vmax) calc(50% + -0.0vmax),calc(50% + 0.0vmax) calc(50% + 0.0vmax),calc(50% + 0.0vmax) calc(50% + 0.0vmax),calc(50% + 0.0vmax) calc(50% + 0.0vmax),calc(50% + -0.0vmax) calc(50% + 0.0vmax),calc(50% + -0.0vmax) calc(50% + 0.0vmax),calc(50% + -0.0vmax) calc(50% + -0.0vmax))}to{clip-path:polygon(calc(50% + 0.0vmax) calc(50% + -150.0vmax),calc(50% + 44.1vmax) calc(50% + -60.7vmax),calc(50% + 142.7vmax) calc(50% + -46.4vmax),calc(50% + 71.3vmax) calc(50% + 23.2vmax),calc(50% + 88.2vmax) calc(50% + 121.4vmax),calc(50% + 0.0vmax) calc(50% + 75.0vmax),calc(50% + -88.2vmax) calc(50% + 121.4vmax),calc(50% + -71.3vmax) calc(50% + 23.2vmax),calc(50% + -142.7vmax) calc(50% + -46.4vmax),calc(50% + -44.1vmax) calc(50% + -60.7vmax))}}
+@keyframes tune{0%{clip-path:inset(49.6% 50%)}45%{clip-path:inset(49.6% 0)}to{clip-path:inset(0)}}
+@keyframes rise{from{transform:translateY(125vh)}}@keyframes cut{from{transform:translateX(-190vw)}}
+.move .leaf{transition:transform .5s var(--out)}
+.move .going .leaf{transform:rotateY(-96deg);transition:transform .45s cubic-bezier(.5,0,.2,1)}
+.move .door{animation:come .6s var(--out) calc(var(--i)*.06s) backwards}.move .igor{animation:come .8s var(--out) .45s backwards}
+@keyframes come{from{transform:translateY(46px);opacity:0}}
+/* Кнопки музыки здесь наверху справа, плеер раскрывается под ними и двери не сдвигает. */
+@media (min-width:1101px){#music .mus-pair{top:16px;right:20px;bottom:auto}#music .mus{top:74px;right:20px;bottom:auto;max-height:calc(100dvh - 86px)}}
+@media (min-width:1101px) and (max-width:1320px){main>header p{display:none}}
+/* Планшет и телефон: два ряда по три двери. */
+@media (max-width:1100px){.doors{--n:3;row-gap:0}main>header{--top:clamp(120px,19dvh,200px)}.igor{margin:0 2vw -14px 0}.cap{height:60px;padding-top:6px}body>footer{padding-right:250px!important;min-height:56px;display:flex;align-items:center}.frame{border-width:5px}body{background:linear-gradient(#070c2899,#0000 30% 55%,#070c28aa),repeating-linear-gradient(90deg,#101c63 0,#2238a6 26px,#16267f 44px,#0b1450 66px,#1a2c8e 84px,#101c63 104px)}}
+@media (max-width:1100px) and (max-height:600px) and (orientation:landscape){.doors{--n:6}main>header{--top:64px}h1{font-size:30px}main>header p,.igor{display:none}header>div:first-child{display:flex;align-items:center;gap:24px}.tools{margin:0}.cap{height:46px}.door .about{display:none}body>footer{min-height:30px;font-size:11px}#music .mus-pair{top:6px;bottom:auto}}
+@media (max-width:700px){body>footer{font-size:11px;line-height:1.25;padding:0 var(--side) 64px!important}header p{display:none}h1{font-size:30px;white-space:nowrap}main>header{gap:0}.tools{gap:7px;margin-top:10px}.tools>button{padding:8px 10px;font-size:13px}.pick{font-size:13px}.pick span{padding:8px 5px 8px 8px}.pick button,.pick a{padding:8px 7px;font-size:13px}.pick a[aria-current]{display:none}.pick a{padding:8px 12px}.igor{height:auto;width:27vw;margin:0 -6px -12px 0}.cap{column-gap:8px}.door b{font-size:19px}.door em{font-size:14px}.door.on .about,.door.on em{display:none}.door.on .cap{grid-template-columns:minmax(0,1fr) auto}.door.on b{grid-area:1/1/3/2;white-space:normal;font-size:18px;line-height:1.1}.door.on strong{grid-area:1/2/3/3}.door.p5x b{font-size:14px;white-space:normal;line-height:1.1}.door a strong{padding:7px 12px;font-size:14px}.frame{border-width:4px}body>footer{font-size:12px}}
+
+@media (max-width:700px) and (max-height:740px){.igor{display:none}main>header{--top:126px}.cap{height:52px}.door.p5x b{font-size:12.5px}}
+
+/* ---------- вход: ключ, дверь, коридор, Ключник ---------- */
+#welcome{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;color:#fff;text-align:center;touch-action:none;user-select:none}
+.welcome #welcome{display:block}.welcome,.welcome body{overflow:hidden}.welcome #music{visibility:hidden}
+.drape{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(#0000 60%,#030720cc),repeating-linear-gradient(90deg,#0b1450 0,#1f34a0 30px,#2a45bd 44px,#16267f 62px,#080f3c 92px,#0b1450 108px);box-shadow:0 0 60px #000a}
+.drape::after{content:"";position:absolute;inset:auto 0 0;height:16px;background:repeating-linear-gradient(90deg,var(--gold) 0 7px,#8f7238 7px 10px)}
+.drape.l{left:0}.drape.r{right:0;transform:scaleX(-1)}
+.porch{position:absolute;inset:0;--gw:min(400px,70vw);--gh:min(66vh,640px)}
+.gate{position:absolute;left:calc(50% - var(--gw)/2);bottom:0;width:var(--gw);height:var(--gh);perspective:1300px;border:12px solid var(--gold);border-bottom:0;border-radius:50% 50% 0 0/30% 30% 0 0;overflow:hidden;background:#fffbe2;transform-origin:50% 55%}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,#fff 0 20%,#bcd0ff 60%,#4a6ae0)}
+.half{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#0004,#0000 14% 86%,#0005),#14226f;backface-visibility:hidden}
+.half::before,.half::after{content:"";position:absolute;inset:22% 16% 54%;border:4px solid #c9a75c}.half::after{inset:72% 16% 8%}
+.half.l{left:0;transform-origin:0 50%}.half.r{right:0;transform-origin:100% 50%}
+.lock{position:absolute;left:50%;top:49%;width:64px;margin-left:-32px;height:96px}
+.w-ask{position:absolute;inset:clamp(18px,6vh,64px) 16px auto}
+#welcome h2{margin:0;font:400 clamp(44px,7vw,92px)/1 Forum,serif;color:var(--gold);text-shadow:0 3px 0 #050920}
+#welcome p{margin:10px auto 0;max-width:46ch;font-size:20px;color:#fff}
+#key{position:absolute;z-index:3;left:calc(50% + var(--gw)/2 + 40px);bottom:24vh;width:78px;padding:0;border:0;background:none;cursor:grab;filter:drop-shadow(0 0 16px #ffe9a8aa)}
+#key svg{display:block;width:100%}#key:active{cursor:grabbing}#key:focus-visible{outline:2px dashed #fff;outline-offset:12px;border-radius:40px}
+.near .lock{filter:drop-shadow(0 0 20px #fff6b8)}
+.w-low{position:absolute;right:20px;bottom:30px;display:grid;justify-items:end;gap:10px}#welcome small{font-size:15px}
+.plain{padding:11px 18px;border:2px solid var(--gold);background:#050920d9;color:var(--gold);font:600 16px/1.2 Golos,sans-serif;cursor:pointer}.plain:hover{background:var(--gold);color:#101a55}
+.move #key svg{animation:sway 2.6s ease-in-out infinite alternate;transform-origin:50% 16%}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.move.opening .w-ask,.move.opening .w-low{animation:fade .3s both}.move.opening #key svg{animation:turn .5s both}.move.opening #key{animation:fade .2s .75s both}.move.opening .lock{animation:fade .2s .75s both}
+.move.opening .half.l{animation:swing 1.2s .8s cubic-bezier(.6,0,.2,1) both}.move.opening .half.r{--t:104deg;animation:swing 1.2s .8s cubic-bezier(.6,0,.2,1) both}
+.move.opening .gate{animation:walk 1s 1.5s cubic-bezier(.7,0,.6,1) both}
+@keyframes turn{to{transform:rotate(90deg)}}@keyframes swing{to{transform:rotateY(var(--t,-104deg))}}@keyframes walk{to{transform:scale(6)}}@keyframes fade{to{opacity:0;visibility:hidden}}
+/* коридор */
+.walk{position:absolute;inset:0;background:#030720}.walk[hidden],.talk[hidden]{display:none}.meet .porch{display:none}
+.move.meet .walk{animation:bright .7s both}@keyframes bright{from{filter:brightness(5)}}
+.view{position:absolute;inset:0;overflow:hidden;perspective:760px;--w:1100px;--t:780px}
+.world{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.world>*{position:absolute;display:block}
+.side{width:7400px;height:var(--t);top:calc(var(--t)/-2);background:linear-gradient(90deg,#0000,#030720 96%),repeating-linear-gradient(90deg,#0b1450 0,#1f34a0 46px,#2f4ccc 70px,#16267f 100px,#080f3c 150px,#0b1450 180px)}
+.side.l{left:calc(var(--w)/-2);transform-origin:0 50%;transform:translateZ(700px) rotateY(90deg)}.side.r{left:calc(var(--w)/2);transform-origin:0 50%;transform:translateZ(700px) rotateY(90deg)}
+.floor,.roof{width:var(--w);height:7400px;left:calc(var(--w)/-2)}
+.floor{top:calc(var(--t)/2);transform-origin:50% 0;transform:translateZ(700px) rotateX(-90deg);background:linear-gradient(#0000,#030720 96%),linear-gradient(90deg,#0000 27%,var(--gold) 27% 28%,#7c1f3a 28% 72%,var(--gold) 72% 73%,#0000 73%),repeating-conic-gradient(#0a1038 0 25%,#1a2769 0 50%) 0 0/184px 184px}
+.roof{top:calc(var(--t)/-2);transform-origin:50% 0;transform:translateZ(700px) rotateX(-90deg);background:#060b2c}
+.arch{width:var(--w);height:var(--t);left:calc(var(--w)/-2);top:calc(var(--t)/-2);transform:translateZ(var(--z));overflow:hidden}
+.arch .rim{position:absolute;inset:0;border:34px solid var(--gold);border-bottom:0;border-radius:50% 50% 0 0/24% 24% 0 0;box-shadow:0 0 0 400px #0a1246}
+.cur{position:absolute;top:0;bottom:0;width:51%;background:linear-gradient(#0000 50%,#0009),repeating-linear-gradient(90deg,#0006 0,#0000 26px,#fff3 42px,#0000 58px,#0006 84px),var(--c)}
+.cur.l{left:0;transform-origin:0 0}.cur.r{right:0;transform-origin:100% 0}.move .cur{transition:transform .9s cubic-bezier(.5,0,.2,1)}.arch.open .cur{transform:scaleX(.13)}
+.arch svg{position:absolute;top:150px;width:150px;filter:drop-shadow(0 8px 14px #0009)}.arch svg.l{left:90px}.arch svg.r{right:90px}
+.keeper{overflow:visible;width:560px;left:-280px;top:-372px;transform:translateZ(-6300px);cursor:pointer}
+.move .keys{animation:sway 2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 20%}
+#welcome .w-hint{position:absolute;inset:auto 16px 34px;margin:0 auto;padding:10px 18px;width:fit-content;max-width:calc(100% - 32px);background:#050920d9}.talking .w-hint{display:none}.w-hint .touch{display:none}@media (hover:none){.w-hint .touch{display:inline}.w-hint .mouse{display:none}}
+.skip{position:absolute;right:20px;top:20px}
+.talk{position:absolute;inset:auto 16px clamp(12px,2vh,20px);width:min(760px,calc(100% - 32px));margin:0 auto;padding:22px 28px 24px;text-align:left;background:#050920f2;border:3px solid var(--gold)}
+.talk b{font:400 28px/1 Forum,serif;color:var(--gold)}#welcome .talk p{margin:8px 0 14px;max-width:none;min-height:1.4em;font-size:22px;line-height:1.4}
+.talk button{padding:12px 24px;border:0;background:var(--gold);color:#101a55;font:600 17px/1.2 Golos,sans-serif;cursor:pointer}.talk button:hover{background:#fff}
+.parting #welcome{pointer-events:none}.move.parting .walk,.move.parting .porch{animation:fade .3s both}
+.move.parting .drape.l{animation:partl 1.1s .15s cubic-bezier(.7,0,.2,1) both}.move.parting .drape.r{animation:partr 1.1s .15s cubic-bezier(.7,0,.2,1) both}
+@keyframes partl{to{transform:translateX(-104%) skewX(5deg)}}@keyframes partr{to{transform:translateX(104%) scaleX(-1) skewX(5deg)}}
+.welcome.move .door,.welcome.move .igor{animation-play-state:paused}.welcome.parting .door,.welcome.parting .igor{animation-play-state:running}
+@media (max-width:700px){.view{--w:760px;--t:980px}#key{left:calc(50% - 32px);bottom:88px;width:64px;z-index:4}.gate{bottom:0}.w-low{inset:auto 16px 16px;justify-items:center}.w-low small{display:none}.porch{--gh:62vh}.lock{top:36%}.keeper{top:-420px}#welcome p{font-size:18px}#welcome .talk p{font-size:19px;min-height:4.2em}}

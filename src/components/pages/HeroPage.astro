@@ -1,0 +1,125 @@
+---
+/** Страница героя: вызов, биография, отношения, альбом. Одна на все части. */
+import { GRAPH, SHOPS, STORY } from '~/lib/data';
+import { offer } from '~/lib/gifts';
+import { pairSlug } from '~/lib/graph';
+import { EN } from '~/lib/lang';
+import { looks, size } from '~/lib/images';
+import { PARTS } from '~/lib/parts';
+import type { Hero, PartId } from '~/lib/schema';
+import { plural } from '~/lib/text';
+import Album from '../hero/Album.svelte';
+import HeroArt from '../hero/HeroArt.svelte';
+import Cut from '../ui/Cut.svelte';
+import Face from '../ui/Face.svelte';
+import Pic from '../ui/Pic.svelte';
+import Secret from '../ui/Secret.astro';
+import Sources from '../ui/Sources.astro';
+
+interface Props { part: PartId; id: string; hero: Hero }
+const { part: pid, id, hero: h } = Astro.props;
+const part = PARTS[pid];
+const graph = GRAPH[pid];
+const p = graph.person(id);
+const ties = graph.ties(id, true);
+const hidden = graph.hidden(id);
+const big = p.code || p.short;
+const eyes = h.eyes || h.album.some((a) => a.caption.startsWith('Взгляд перед')) ? `${part.img}cut/${id}` : null;
+const wide = eyes ? size(eyes) : null;
+const story = STORY[pid];
+for (const a of h.album) { size(`${part.img}thumb/${a.file}`); size(`${part.img}album/${a.file}`); }
+size(`${part.img}hero/${id}`);
+if (looks(p, h)) size(`${part.img}hero/${id}${part.alt}`);
+
+/** «Глава 3: …» ведёт в раздел «Сюжет». */
+const chapter = (t: string): string | null => {
+  const m = /^(?:Глава (\d)|(Пролог))/.exec(t);
+  return m && story && pid === 'p5x' ? `${part.base}story/#ch${m[1] ?? 0}` : null;
+};
+/** Класс «2-F» не должен рваться на переносе. */
+const facts = h.facts.map((f) => ({ ...f, bits: f.value.split(/(\d-[A-ZА-Я])/) }));
+const tieHref = (to: string) => (part.pairs ? `${part.base}pair/${pairSlug(id, to)}/` : `${part.base}#${id}/${to}`);
+---
+<article class="hero" data-hero={id}>
+  <div class="slab">
+    <div class="codename" aria-hidden="true" data-depth="-20" style={`--n:${Math.max(5, big.length)}`}>{big}</div>
+    <HeroArt client:load part={part} id={id} name={p.name} looks={looks(p, h)} />
+    <div class="intro">
+      <p class="native" lang={id === 'yaoling' ? 'zh' : 'ja'}>{h.native}</p>
+      <Cut text={p.name} />
+      {(!EN || p.code) && <p class="en">{EN ? p.code : [p.en, p.code].filter(Boolean).join(', ')}</p>}
+      <p class="lead">{h.tagline}</p>
+      <dl class="facts">
+        {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.bits.map((b, i) => (i % 2 ? <span class="nb">{b}</span> : b))}</dd></div>)}
+      </dl>
+      <div class="acts">
+        {(h.synergy ?? h.link) && <a class="btn" href={`${part.base}romance/${id}/`}>Роман: как это происходит</a>}
+        <a class:list={['btn', (h.synergy ?? h.link) && 'ghost']} href={`${part.base}#${id}`}>На карте связей</a>
+      </div>
+    </div>
+  </div>
+  {eyes && wide && <div class:list={['eyes', wide.height / wide.width > 0.45 && 'tall']} aria-hidden="true"><Pic src={eyes} alt="" eager {...wide} data-depth="-46" /></div>}
+
+  <div class="page">
+    <div class="cols">
+      <section><h2>Характер</h2>{h.character.map((t) => <p>{t}</p>)}</section>
+      <section>
+        {h.likes.length > 0 && <><h2>Любит</h2><ul class="tags">{h.likes.map((t) => <li>{t}</li>)}</ul></>}
+        <h2>Внешность</h2><p>{h.look}</p>
+      </section>
+    </div>
+
+    <section>
+      <h2>Биография</h2>
+      <div class="bio">
+        {h.bio.map((b) => {
+          const ch = chapter(b.title);
+          return <div class="bit"><h3>{b.title}{ch && <a class="ch" href={ch}>Вся глава</a>}</h3><Secret on={!!b.spoiler} label="Спойлер сюжета. Показать">{b.text.map((t) => <p>{t}</p>)}</Secret></div>;
+        })}
+      </div>
+    </section>
+
+    {h.bond && (
+      <section class="bond">
+        <h2>{h.bond.title ?? part.bond}</h2>
+        {h.bond.text.map((t) => <p>{t}</p>)}
+        {h.bond.spoiler && <Secret label={h.bond.spoilerLabel ?? 'Чем заканчивается история. Показать'}>{h.bond.spoiler.map((t) => <p>{t}</p>)}</Secret>}
+        <dl class="facts">
+          <div><dt>Как начать</dt><dd>{h.bond.how}</dd></div>
+          {h.bond.when && <div><dt>Когда и где</dt><dd>{h.bond.when}</dd></div>}
+          {h.bond.stat && <div><dt>Нужная черта</dt><dd>{h.bond.stat}</dd></div>}
+        </dl>
+        {!!h.bond.gifts?.length && (
+          <>
+            <h3>Что подарить</h3>
+            <ul class="gifts">
+              {h.bond.gifts.map((g) => offer(g, SHOPS)).map((g) => (
+                <li>{g.name}{!EN && <small lang="en">{g.en}</small>}{g.known && <><span>{g.cost}{g.costNote && `, ${g.costNote}`}</span><span>{g.places.map((x, i) => <>{i > 0 && <br />}{x}</>)}{g.placeNote && `, ${g.placeNote}`}</span></>}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+    )}
+
+    <section>
+      <h2>Отношения</h2>
+      <ul class="ties">
+        {ties.map((l) => (
+          <li class:list={[l.spoiler && 'if-spoiled']} data-nosnippet={l.spoiler ? '' : undefined} style={`--t:${graph.cast.linkTypes[l.type]!.color}`}>
+            <a href={tieHref(l.id)}><Face img={part.img} id={l.id} size={72} /><span><b>{graph.person(l.id).name}</b><em>{l.role}</em></span></a>
+            <p>{l.text}</p>
+          </li>
+        ))}
+      </ul>
+      {hidden > 0 && <p class="note if-safe">Ещё {plural(hidden, 'связь скрыта', 'связи скрыты', 'связей скрыто')} как спойлер. Показать можно кнопкой вверху страницы.</p>}
+    </section>
+
+    {h.album.length > 0 && <section><h2>Фотоальбом</h2><Album client:visible img={part.img} album={h.album} /></section>}
+
+    <div class="cols">
+      <section><h2>А вы знали?</h2><ul class="dots">{h.trivia.map((t) => <li>{t}</li>)}</ul></section>
+      <section><h2>Источники</h2><Sources list={h.sources} /></section>
+    </div>
+  </div>
+</article>

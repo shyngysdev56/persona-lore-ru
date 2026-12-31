@@ -1,0 +1,144 @@
+---
+/** Вход в серию. Сюда же приходят старые ссылки вида /#/hero/motoha: их сразу отправляем дальше. */
+import '~/styles/series.css';
+import '~/styles/music.css';
+import Pic from '~/components/ui/Pic.svelte';
+import { EN, HOME, LANG } from '~/lib/lang';
+import sharp from 'sharp';
+const title = 'Persona: вся серия на русском';
+const description = 'Фан-сайт о серии Persona на русском: у каждой части свой мир и свой стиль. Карты связей, биографии, сюжет и альбомы.';
+/* Подписи языков одинаковы в обеих версиях, поэтому буквы записаны кодами: словарь их не трогает. */
+const RU = '\u0420\u0423', RUSSIAN = '\u0420\u0443\u0441\u0441\u043A\u0438\u0439';
+const voices: [id: string, label: string, title: string, lang?: string][] = [['off', 'Выкл', 'Без голосов'], ['ru', RU, 'Русские голоса', 'ru'], ['en', 'EN', 'Английские голоса', 'en'], ['ja', 'Оригинал', 'Оригинал, японские голоса']];
+const abs = (p: string) => new URL(p, Astro.site).href;
+/* say — фраза героя из игры в нашем переводе: её произносит голос /voice/<язык>/<часть>.mp3, на картинке текста нет. */
+const doors = await Promise.all([
+  { id: 'p1', name: 'Persona', year: '1996', about: 'Зеркала, маски и школьная игра, которая вызывает духов', say: 'Персона-сама, Персона-сама, придите к нам!', who: 'школьная игра с духами, сам герой молчит' },
+  { id: 'p2', name: 'Persona 2', year: '1999–2000', about: 'Город, где слухи становятся правдой', say: 'Прочь с дороги!', who: 'Тацуя Суо' },
+  { id: 'p3', name: 'Persona 3', year: '2006', about: 'Двадцать пятый час суток и полная луна', say: 'Персона!', who: 'Макото Юки', open: true },
+  { id: 'p4', name: 'Persona 4', year: '2008', about: 'Туман, телевизор и тайна маленького города', say: 'Эта сила… она моя', who: 'Ю Наруками', open: true },
+  { id: 'p5', name: 'Persona 5', year: '2016', about: 'Маски, бунт и украденные сердца', say: 'Покажи свой истинный облик!', who: 'Джокер', open: true },
+  { id: 'p5x', name: 'Persona 5: The Phantom X', year: '2024', about: 'Токио, потерянные желания и новые воры', say: 'Клянусь, я защищу вас всех', who: 'Нагиса Камисиро, Wonder', open: true },
+].map(async (d) => {
+  /* Размеры берём из самой картинки, размытый фон за ней — её же копия в 24 точки, прямо в странице. */
+  const file = sharp(`public/img/door/${d.id}.webp`);
+  const { width, height } = await file.metadata();
+  const tiny = await file.resize({ width: 24 }).blur(1).webp({ quality: 60 }).toBuffer();
+  return { open: false, ...d, r: width / height, bg: `url(data:image/webp;base64,${tiny.toString('base64')})` };
+}));
+/** Знаки над арками коридора: по одному на часть. */
+const emblems = [
+  { c: '#7a66bd', d: '<ellipse rx="26" ry="38" fill="#f1ecdf"/><path d="m0 0-20-24M0 0 22-18M0 0l-8 36" stroke="#5b479c" stroke-width="4"/>' },
+  { c: '#b32039', d: '<path d="M-34-26H34V28H-34Z" fill="#efe6cf"/><path d="M-26-18H26V-8H-26ZM-26 0H-2M-26 9H-2M-26 18H-2" stroke="#1a1512" stroke-width="4"/><path d="M6 0H26V20H6Z" fill="#b32039"/>' },
+  { c: '#1c8fe8', d: '<path d="M14-38A38 38 0 1 0 14 38 46 46 0 0 1 14-38Z" fill="#f4fbdf"/>' },
+  { c: '#ffd400', d: '<path d="M-14-24-28-44M14-24 28-44" stroke="#1c1300" stroke-width="5"/><path d="M-38-24H38V32H-38Z" fill="#1c1300"/><path d="M-30-16H16V24H-30Z" fill="#52c7c2"/><circle cx="27" cy="-8" r="5" fill="#ffd400"/>' },
+  { c: '#d4001a', d: '<path d="m0-42 11 27 29 2-22 19 7 29L0 19l-25 16 7-29-22-19 29-2Z" fill="#fff"/>' },
+  { c: '#f4f0e6', d: '<path d="m-34-34 18 0L0-10 16-34h18L10 0 34 34H16L0 10-16 34h-18L-10 0Z" fill="#d9000d"/>' },
+];
+---
+<!doctype html>
+<html lang={LANG}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<script>
+  import { fromHash } from '~/lib/redirect';
+  const to = fromHash(location.hash);
+  if (to) location.replace(to);
+</script>
+<meta name="description" content={description} />
+<link rel="canonical" href={abs(HOME)} />
+<link rel="alternate" hreflang="ru" href={abs('/')} />
+<link rel="alternate" hreflang="en" href={abs('/en/')} />
+<link rel="alternate" hreflang="x-default" href={abs('/en/')} />
+<meta name="theme-color" content="#0b1238" />
+<link rel="icon" href="/img/p3/face/igor.webp" />
+<link rel="sitemap" href={`${HOME}sitemap-index.xml`} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={EN ? 'en_US' : 'ru_RU'} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={abs(HOME)} />
+<meta property="og:image" content={abs('/img/og/series.jpg')} />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Persona на русском', url: abs(HOME), inLanguage: LANG })} />
+<script is:inline>/* Выбранный раньше язык. */ (function () { try { var l = localStorage.getItem('persona-lang'), here = document.documentElement.lang; if (l && l !== here && (l === 'en' || l === 'ru') && !location.hash) location.replace(l === 'en' ? '/en/' : '/'); } catch (e) {} })();
+/* Старая ссылка: не показываем вход, пока идёт переход. */ if (location.hash.indexOf('#/') === 0) document.documentElement.style.visibility = 'hidden';
+/* Первый заход за вкладку начинается у закрытого занавеса. */
+else try { if (!sessionStorage.getItem('velvet-in')) document.documentElement.classList.add('welcome'); } catch { /* сразу к дверям */ }</script>
+</head>
+<body>
+<main id="main">
+  <header>
+    <div>
+      <h1>Бархатная комната</h1>
+      <p>У каждой части Persona здесь своя дверь. Четыре уже открыты, остальные ждут очереди.</p>
+      <div class="tools">
+        <div class="pick" role="group" aria-label="Голоса героев"><span aria-hidden="true">Голоса</span>{voices.map(([id, label, title, lang]) => <button type="button" data-voice={id} aria-pressed="false" title={title} aria-label={title} lang={lang}>{label}</button>)}</div>
+        <div class="pick" role="group" aria-label="Язык сайта"><a href="/" hreflang="ru" data-lang="ru" lang="ru" aria-label={RUSSIAN} aria-current={EN ? undefined : 'true'}>{RU}</a><a href="/en/" hreflang="en" data-lang="en" lang="en" aria-label="English" aria-current={EN ? 'true' : undefined}>EN</a></div>
+        <button type="button" id="again">Пройти вход ещё раз</button>
+      </div>
+    </div>
+    <Pic class="igor" src="/img/p3/igor" alt="Игорь, хозяин Бархатной комнаты" width={700} height={711} eager />
+  </header>
+  <ol class="doors">
+    {doors.map((d) => {
+      const Tag = d.open ? 'a' : 'div';
+      return (
+        <li class:list={['door', d.id]} data-door={d.id}>
+          <Tag href={d.open ? `${HOME}${d.id}/` : undefined} data-part={d.open ? d.id : undefined}>
+            <span class="frame" style={`--r:${d.r.toFixed(4)};--bg:${d.bg}`}>
+              <span class="leaf"><picture class="art">{['avif', 'webp'].map((t) => <source type={`image/${t}`} srcset={`/img/door/${d.id}-s.${t}`} media="(max-width:1100px)" />)}<source type="image/avif" srcset={`/img/door/${d.id}.avif`} /><img src={`/img/door/${d.id}.webp`} alt="" decoding="async" /></picture><i class="knob" /></span>
+              <span class="vh">Герой говорит: «{d.say}» ({d.who})</span>
+            </span>
+            <span class="cap"><b>{d.name}</b><em>{d.year}</em><span class="about">{d.about}</span><strong>{d.open ? 'Войти' : 'Скоро'}</strong></span>
+          </Tag>
+        </li>
+      );
+    })}
+  </ol>
+</main>
+<footer>Фанатский сайт. Персонажи и арты принадлежат Atlus, Sega и Perfect World. Голоса синтезированы, это не актёры игры.</footer>
+<div class="flood" aria-hidden="true"></div>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="w-title">
+  <div class="drape l" aria-hidden="true"></div><div class="drape r" aria-hidden="true"></div>
+
+  <div class="porch">
+    <div class="gate" aria-hidden="true"><i class="glow"></i><i class="half l"></i><i class="half r"></i>
+      <svg class="lock" viewBox="0 0 80 120"><path d="M8 0h64l8 14v92l-8 14H8l-8-14V14Z" fill="#e8c987"></path><path d="M14 8h52l6 10v84l-6 10H14l-6-10V18Z" fill="#9c7b3a"></path><path d="M40 30a16 16 0 0 1 9 29l7 33H24l7-33a16 16 0 0 1 9-29Z" fill="#050920"></path></svg>
+    </div>
+    <div class="w-ask">
+      <h2 id="w-title">Вас уже ждут</h2>
+      <p>Перетащите ключ в замок или просто нажмите на него.</p>
+    </div>
+    <button type="button" id="key" aria-label="Вставить ключ и открыть дверь"><svg viewBox="0 0 70 190" aria-hidden="true"><path d="M35 0a34 34 0 0 1 9 67v88h18v12H44v8h12v12H44v3H26V67A34 34 0 0 1 35 0Zm0 14a20 20 0 1 0 0 40 20 20 0 0 0 0-40Z" fill="#e8c987"></path><path d="M35 0a34 34 0 0 1 9 67v88h-6V62a30 30 0 0 0 0-58Z" fill="#fff3cf"></path><path d="m35 22 4 9 9 3-9 3-4 9-4-9-9-3 9-3Z" fill="#7ea2ff"></path></svg></button>
+    <div class="w-low"><small>За дверью будут звук и движение.</small><button type="button" class="plain" data-enter="quiet">Сразу к дверям, тихо</button></div>
+  </div>
+
+  <div class="walk" hidden>
+    <div class="view" aria-hidden="true"><div class="world">
+      <i class="side l"></i><i class="side r"></i><i class="floor"></i><i class="roof"></i>
+      {emblems.map((e, i) => <div class="arch" style={`--z:${-(i + 1) * 900}px;--c:${e.c}`}><i class="cur l" /><i class="cur r" /><i class="rim" /><svg viewBox="-60 -60 120 120" class={i % 2 ? 'r' : 'l'}><circle r="58" fill={e.c} /><Fragment set:html={e.d} /></svg></div>)}
+      <svg class="keeper" viewBox="0 0 400 640">
+        <defs><radialGradient id="lamp"><stop stop-color="#ffe9a8" stop-opacity=".75"></stop><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"></stop></radialGradient></defs><circle cx="200" cy="150" r="300" fill="url(#lamp)"></circle>
+        <path d="M118 262C60 292 44 420 26 640H374C356 420 340 292 282 262L200 300Z" fill="#0b1240"></path><path d="M200 300C168 400 160 520 158 640H242C240 520 232 400 200 300Z" fill="#7c1f3a"></path><path d="M118 262 200 300 152 372 92 296ZM282 262 200 300 248 372 308 296Z" fill="#1e2f86"></path>
+        <g fill="#e8c987"><circle cx="200" cy="400" r="7"></circle><circle cx="200" cy="450" r="7"></circle><circle cx="200" cy="500" r="7"></circle></g>
+        <path d="M176 226h48v50h-48Z" fill="#e8c987"></path><path d="M122 86 140 226H260L278 86Z" fill="#fff3c4"></path><path d="M122 86 140 226H168L158 86ZM278 86 260 226H232L242 86Z" fill="#ffd66b"></path>
+        <path d="M104 86 150 34H250L296 86ZM132 226H268V244H132ZM178 34V16H222V34Z" fill="#c9a75c"></path><path d="M200-10a16 16 0 1 0 .1 0" fill="none" stroke="#c9a75c" stroke-width="7"></path>
+        <g class="eyes" fill="#0b1240"><ellipse cx="178" cy="142" rx="9" ry="17"></ellipse><ellipse cx="222" cy="142" rx="9" ry="17"></ellipse></g><path d="M172 186q28 24 56 0" stroke="#0b1240" stroke-width="7" stroke-linecap="round" fill="none"></path>
+        <path d="M200 176c-14-14-52-10-66 12 30 6 52 2 66-12Zm0 0c14-14 52-10 66 12-30 6-52 2-66-12Z" fill="#7c1f3a"></path>
+        <g class="keys"><circle cx="86" cy="470" r="44" fill="none" stroke="#e8c987" stroke-width="7"></circle>{[-60, -36, -12, 12, 36, 60].map((a, i) => <path d="M-4 40H4V104H16V112H4V120H-4Z" transform={`translate(86 470) rotate(${a})`} fill={emblems[i]!.c} stroke="#050920" stroke-width="2" />)}</g>
+        <path d="M92 296C60 340 52 400 66 440L104 446C108 400 120 360 140 340Z" fill="#141f66"></path><path d="M62 430h46v30H62Z" fill="#fff"></path>
+      </svg>
+    </div></div>
+    <p class="w-hint"><span class="mouse">Крутите колесо или держите стрелку вверх, чтобы идти быстрее. Мышью можно осмотреться.</span><span class="touch">Ведите пальцем по экрану, чтобы идти быстрее.</span></p>
+    <div class="talk" hidden><b>Ключник</b><p id="w-say" aria-live="polite"></p><button type="button" data-enter="on">Дальше</button></div>
+    <button type="button" class="plain skip" data-enter="skip">Пропустить</button>
+  </div>
+</div>
+<script>
+  import '~/client/series';
+</script>
+</body>
+</html>

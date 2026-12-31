@@ -1,0 +1,23 @@
+---
+import Layout from '~/layouts/LayoutP5X.astro';
+import Quiz from '~/components/fun/Quiz.svelte';
+import Cut from '~/components/ui/Cut.svelte';
+import { QUIZ } from '~/lib/quizdata';
+import { GRAPH, heroes } from '~/lib/data';
+import { fit, portrait } from '~/lib/images';
+import { PARTS } from '~/lib/parts';
+const all = heroes('p5x');
+const thieves = Object.entries(QUIZ.who).map(([id, text]) => {
+  const p = GRAPH.p5x.person(id);
+  const src = portrait(PARTS.p5x, p, all.get(id)!);
+  return { id, text, short: p.short, code: p.code, portrait: src, fit: fit(src) };
+});
+---
+<Layout page="play" nav="fun" title="Кто ты из воров" crumbs={[['Развлечения', '/p5x/fun/'], ['Кто ты из воров', '/p5x/fun/test/']]} description="Тест по Persona 5: The Phantom X: восемь вопросов, и вы узнаете, кто вы из Фантомных воров.">
+  <div class="page play">
+    <a class="back" href="/p5x/fun/">← Все развлечения</a>
+    <Cut text="Кто ты из воров" />
+    <p class="lead">Отвечайте не думая: первая мысль обычно самая честная.</p>
+    <Quiz client:load questions={QUIZ.questions} thieves={thieves} />
+  </div>
+</Layout>

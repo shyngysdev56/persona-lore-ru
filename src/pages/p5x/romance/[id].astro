@@ -1,0 +1,37 @@
+---
+import Layout from '~/layouts/LayoutP5X.astro';
+import Heart from '~/components/romance/Heart.svelte';
+import Romance from '~/components/romance/Romance.svelte';
+import Cut from '~/components/ui/Cut.svelte';
+import Pic from '~/components/ui/Pic.svelte';
+import Sources from '~/components/ui/Sources.astro';
+import { GRAPH, heroes, SHOPS } from '~/lib/data';
+import { offer } from '~/lib/gifts';
+import { snippet } from '~/lib/text';
+
+export async function getStaticPaths() {
+  return [...heroes('p5x')].flatMap(([id, hero]) => (hero.synergy ? [{ params: { id }, props: { hero, synergy: hero.synergy } }] : []));
+}
+const { id } = Astro.params;
+const { hero, synergy } = Astro.props;
+const { gifts, ...s } = synergy;
+const p = GRAPH.p5x.person(id);
+---
+<Layout page="love" nav="romance" title={`${p.name}: роман`} cover={`/img/og/p5x-${id}.jpg`} crumbs={[['Романы', '/p5x/romance/'], [p.name, `/p5x/romance/${id}/`]]} description={snippet(`Роман с ${p.en} в Persona 5: The Phantom X: лучшие ответы по рангам, подарки и свидания. ${s.arc}`)}>
+  <div class="page love" data-love={id}>
+    <a class="back" href="/p5x/romance/">← Все романы</a>
+    <div class="lovehead slab">
+      <Pic src={`/img/hero/${id}`} alt={p.name} eager />
+      <div>
+        <Cut text={`${p.short} и вы`} />
+        <Heart client:load id={id} name={p.name} />
+        <p class="lead">{s.arc}</p>
+        <dl class="facts"><div><dt>Когда</dt><dd>{s.when}</dd></div><div><dt>Нужная черта</dt><dd>{s.stat}</dd></div><div class="wide"><dt>Как начать</dt><dd>{s.unlock}</dd></div></dl>
+      </div>
+    </div>
+    <p class="note">Здесь пересказана вся линия героини, включая финал.</p>
+    <Romance client:load id={id} name={p.short} s={s} offers={gifts.map((g) => offer(g, SHOPS))} />
+    <h2>Источники</h2>
+    <Sources list={hero.sources} />
+  </div>
+</Layout>

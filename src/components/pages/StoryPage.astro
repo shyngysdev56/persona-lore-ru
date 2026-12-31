@@ -1,0 +1,51 @@
+---
+/** Лента сюжета: по одной главе или месяцу. Повороты спрятаны, пока их не откроют. */
+import { EN } from '~/lib/lang';
+import { GRAPH, heroes, STORY } from '~/lib/data';
+import { fit, portrait } from '~/lib/images';
+import { PARTS } from '~/lib/parts';
+import type { PartId } from '~/lib/schema';
+import Cut from '../ui/Cut.svelte';
+import Face from '../ui/Face.svelte';
+import Pic from '../ui/Pic.svelte';
+import Secret from '../ui/Secret.astro';
+import Sources from '../ui/Sources.astro';
+interface Props { part: PartId; lead: string; note: string; whole: string }
+const { part: pid, lead, note, whole } = Astro.props;
+const part = PARTS[pid];
+const graph = GRAPH[pid];
+const { chapters, sources } = STORY[pid]!;
+const all = heroes(pid);
+const pic = (id: string) => portrait(part, graph.person(id), all.get(id)!);
+const href = (id: string) => (all.has(id) ? `${part.base}hero/${id}/` : `${part.base}#${id}`);
+---
+<div class="page story">
+  <Cut text="Сюжет" />
+  <p class="lead">{lead}</p>
+  <nav class="jump" aria-label="Главы">{chapters.map((c, i) => <a class="chip" href={`#ch${i}`}>{c.n}</a>)}</nav>
+  <ol class="tale">
+    {chapters.map((c, i) => (
+      <li id={`ch${i}`}>
+        <div class="still" aria-hidden="true"><Pic src={pic(c.pic)} alt="" class={fit(pic(c.pic))} /></div>
+        <div class="told">
+          <p class="step">{c.n}</p>
+          <h2>{c.title}</h2>
+          {!EN && c.en && <p class="en" lang="en">{c.en}</p>}
+          <p class="lead">{c.hook}</p>
+          <dl class="facts">
+            <div><dt>Место</dt><dd>{c.zone}</dd></div>
+            {c.facts.map((f) => (
+              <div><dt>{f.label}</dt><dd><Secret on={!!f.spoiler} label="Показать">{f.text}{f.people?.map((id) => <a class="mini" href={href(id)}><Face img={part.img} id={id} size={40} /><b>{graph.person(id).short}</b></a>)}</Secret></dd></div>
+            ))}
+          </dl>
+          <ol class="beats">{c.steps.map((s) => <li class:list={[s.spoiler && 'if-spoiled']} data-nosnippet={s.spoiler ? '' : undefined}><span>{s.text}</span></li>)}</ol>
+          {c.steps.some((s) => s.spoiler) && <div class="if-safe"><Secret label={whole}><ol class="beats">{c.steps.map((s) => <li><span>{s.text}</span></li>)}</ol></Secret></div>}
+          <div class="who"><span>Кто появляется</span>{c.who.map((id) => <a href={href(id)} title={graph.person(id).name} aria-label={graph.person(id).name}><Face img={part.img} id={id} size={48} /></a>)}</div>
+        </div>
+      </li>
+    ))}
+  </ol>
+  {note && <p class="note">{note}</p>}
+  <h2>Источники</h2>
+  <Sources list={sources} />
+</div>

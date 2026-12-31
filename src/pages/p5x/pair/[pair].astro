@@ -1,0 +1,21 @@
+---
+import Layout from '~/layouts/LayoutP5X.astro';
+import PairPage from '~/components/pages/PairPage.astro';
+import { GRAPH } from '~/lib/data';
+import { pairSlug } from '~/lib/graph';
+import { snippet } from '~/lib/text';
+
+export function getStaticPaths() {
+  const seen = new Map<string, { a: string; b: string }>();
+  for (const l of GRAPH.p5x.cast.links) if (!seen.has(pairSlug(l.a, l.b))) seen.set(pairSlug(l.a, l.b), { a: l.a, b: l.b });
+  return [...seen].map(([pair, props]) => ({ params: { pair }, props }));
+}
+const { a, b } = Astro.props;
+const g = GRAPH.p5x;
+const [p, q] = [g.person(a), g.person(b)];
+const open = g.between(a, b, false)[0];
+const title = `${p.short} и ${q.short}`;
+---
+<Layout page="pair" nav="map" title={title} noindex={!open} crumbs={[['Пары', '/p5x/pair/'], [title, `/p5x/pair/${pairSlug(a, b)}/`]]} description={snippet(`${p.name} и ${q.name}, Persona 5: The Phantom X. ${open?.text ?? 'Их связь — спойлер.'}`)}>
+  <PairPage a={a} b={b} />
+</Layout>

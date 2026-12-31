@@ -1,0 +1,30 @@
+---
+import Layout from '~/layouts/LayoutP5.astro';
+import Girls from '~/components/romance/Girls.svelte';
+import Cut from '~/components/ui/Cut.svelte';
+import { GRAPH, heroes } from '~/lib/data';
+import { steps } from '~/lib/link';
+const all = heroes('p5');
+const girls = GRAPH.p5.cast.romance.map(({ id }) => {
+  const p = GRAPH.p5.person(id);
+  const s = all.get(id)?.link;
+  if (!s) throw new Error(`${id}: в списке романов, но самого романа нет`);
+  return { id, name: p.short, age: /^\d+$/.test(p.age) ? p.age : '', when: s.when.split(/[,:.]/)[0]!, ranks: steps(s) };
+});
+---
+<Layout page="romance" title="Романы" crumbs={[['Романы', '/p5/romance/']]} description="Романы в Persona 5 Royal: с кем можно встречаться, когда начинается связь, лучшие ответы по рангам и чем всё заканчивается.">
+  <div class="page">
+    <Cut text="Романы" />
+    <p class="lead">В Persona 5 близкие люди — это союзники. С каждой героиней десять рангов: общие дела, честные разговоры и один ответ, после которого дружба становится чем-то большим.</p>
+    <ol class="steps">
+      <li><b>Подтяните себя</b><span>Энн и Футаба ценят доброту, Макото — знания и обаяние, Хару — мастерство, Хифуми — обаяние и знания. Без нужного уровня связь встанет.</span></li>
+      <li><b>Возьмите нужную Персону</b><span>Если с вами Персона той же арканы, ответы приносят больше очков, и ранги растут быстрее.</span></li>
+      <li><b>Дайте романтический ответ</b><span>Он помечен розовым и почти всегда ждёт на девятом ранге. Без него останется дружба.</span></li>
+      <li><b>Следите за календарём</b><span>С Энн связь начинается уже 15 апреля, с Хару — только 30 октября. История Касуми закончится лишь в январе, если открыть третий семестр.</span></li>
+    </ol>
+    <h2>С кем возможен роман</h2>
+    <p>Нажмите на сердечко, чтобы добавить героиню в избранное. Пройденные ранги отмечайте в гайде: сайт их запомнит.</p>
+    <Girls client:load girls={girls} base="/p5/" img="/img/p5/" />
+    <p class="note">Здесь шесть героинь-ровесниц. Игра разрешает ухаживать ещё за четырьмя взрослыми: <a href="/p5/hero/takemi/">Такэми</a>, <a href="/p5/hero/kawakami/">Каваками</a>, <a href="/p5/hero/ohya/">Оей</a> и <a href="/p5/hero/chihaya/">Тихаей</a>. Рэн школьник, поэтому их связи мы описываем как дружбу, на страницах героинь.</p>
+  </div>
+</Layout>

@@ -1,0 +1,5 @@
+---
+import type { Source } from '~/lib/schema';
+interface Props { list: Source[] }
+---
+<ul class="dots">{Astro.props.list.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.title}</a></li>)}</ul>

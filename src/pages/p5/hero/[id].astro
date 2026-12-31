@@ -1,0 +1,23 @@
+---
+import Layout from '~/layouts/LayoutP5.astro';
+import HeroPage from '~/components/pages/HeroPage.astro';
+import { GRAPH, heroes } from '~/lib/data';
+import { EN, LANG } from '~/lib/lang';
+import { PARTS } from '~/lib/parts';
+import { snippet } from '~/lib/text';
+
+export async function getStaticPaths() {
+  return [...heroes('p5')].map(([id, hero]) => ({ params: { id }, props: { hero } }));
+}
+const { id } = Astro.params;
+const { hero } = Astro.props;
+const p = GRAPH.p5.person(id);
+const part = PARTS.p5;
+const cover = `/img/og/p5-${id}.jpg`;
+const description = snippet(`${p.name} ${EN ? 'from' : `(${p.en}) из`} ${part.game}: ${hero.tagline} ${p.about}`);
+---
+<Layout page="hero" nav="heroes" title={p.name} description={description} cover={cover}
+  crumbs={[['Персонажи', '/p5/heroes/'], [p.name, `/p5/hero/${id}/`]]}
+  jsonld={{ '@type': 'ProfilePage', inLanguage: LANG, mainEntity: { '@type': 'Person', '@id': new URL(`/p5/hero/${id}/`, Astro.site).href, name: p.name, alternateName: [EN ? '' : p.en, p.code, hero.native].filter(Boolean), description: p.about, image: new URL(cover, Astro.site).href, subjectOf: { '@type': 'VideoGame', name: part.game } } }}>
+  <HeroPage part="p5" id={id} hero={hero} />
+</Layout>

@@ -1,0 +1,1132 @@
+{
+  "shops": {
+    "37": {
+      "city": "Сибуя",
+      "name": "37 Degrees Celsius"
+    },
+    "body": {
+      "city": "Сибуя",
+      "name": "The Body Store"
+    },
+    "taisho": {
+      "city": "Сибуя",
+      "name": "Taisho Store"
+    },
+    "roc": {
+      "city": "Сибуя",
+      "name": "Rocinante"
+    },
+    "high": {
+      "city": "Сибуя",
+      "name": "High Sense"
+    },
+    "raf": {
+      "city": "Сибуя",
+      "name": "Rafflesia"
+    },
+    "aoh": {
+      "city": "Сибуя",
+      "name": "Aohige"
+    },
+    "s777": {
+      "city": "Сибуя",
+      "name": "Triple Seven"
+    },
+    "tsuru": {
+      "city": "Сибуя",
+      "name": "Tsurukame Diamond"
+    },
+    "aki": {
+      "city": "Акихабара",
+      "name": "Akindo"
+    },
+    "tok": {
+      "city": "Акихабара",
+      "name": "Tokobushiya"
+    },
+    "arc": {
+      "city": "Акихабара",
+      "name": "игровой зал"
+    },
+    "kst": {
+      "city": "Китидзёдзи",
+      "name": "Stationery Store"
+    },
+    "cry": {
+      "city": "Китидзёдзи",
+      "name": "Crystal Healing"
+    },
+    "n777": {
+      "city": "Синдзюку",
+      "name": "Triple Seven"
+    },
+    "flo": {
+      "city": "Синдзюку",
+      "name": "Flower Shop"
+    },
+    "kyo": {
+      "city": "Синдзюку",
+      "name": "Kyouryuu Jewelry"
+    },
+    "mur": {
+      "city": "Ёнгэн-Дзяя",
+      "name": "Super Muramasa"
+    },
+    "mart": {
+      "city": "Дзосигая",
+      "name": "Zoshigaya Mart"
+    },
+    "vend": {
+      "city": "",
+      "name": "торговые автоматы"
+    },
+    "baron": {
+      "city": "",
+      "name": "Super Baron"
+    },
+    "band": {
+      "city": "",
+      "name": "обмен музыкальных очков"
+    },
+    "soc": {
+      "city": "",
+      "name": "обмен футбольных очков"
+    },
+    "bat": {
+      "city": "",
+      "name": "обмен бейсбольных очков"
+    }
+  },
+  "goods": {
+    "designer perfume": {
+      "price": 78000,
+      "shops": [
+        "body"
+      ],
+      "weekly": 1
+    },
+    "robot vacuum": {
+      "price": 28000,
+      "shops": [
+        "taisho",
+        "aki"
+      ],
+      "weekly": 1
+    },
+    "truffles": {
+      "price": 12000,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 1
+    },
+    "aroma diffuser": {
+      "price": 12000,
+      "shops": [
+        "body"
+      ],
+      "weekly": 1
+    },
+    "snow globe": {
+      "price": 10000,
+      "shops": [
+        "kst"
+      ],
+      "weekly": 1
+    },
+    "essential oils": {
+      "price": 7700,
+      "shops": [
+        "body"
+      ],
+      "weekly": 2
+    },
+    "mont blanc": {
+      "price": 6000,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 3
+    },
+    "idol trading card": {
+      "price": 4990,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 3
+    },
+    "magnetic necklace": {
+      "price": 4800,
+      "shops": [
+        "37",
+        "cry"
+      ],
+      "weekly": 2
+    },
+    "glass vase": {
+      "price": 3200,
+      "shops": [
+        "high"
+      ],
+      "weekly": 3
+    },
+    "flower basket": {
+      "price": 3200,
+      "shops": [
+        "flo"
+      ],
+      "weekly": 1
+    },
+    "limited-edition keychain": {
+      "price": 3000,
+      "shops": [
+        "cry",
+        "tok"
+      ],
+      "weekly": 3
+    },
+    "candy set": {
+      "price": 3000,
+      "shops": [
+        "mur"
+      ],
+      "weekly": 3
+    },
+    "mini cactus": {
+      "price": 1500,
+      "shops": [
+        "raf"
+      ],
+      "weekly": 1
+    },
+    "watercolor postcard": {
+      "price": 800,
+      "shops": [
+        "roc",
+        "kst"
+      ],
+      "weekly": 5
+    },
+    "planter cover": {
+      "price": 500,
+      "shops": [
+        "raf"
+      ],
+      "weekly": 1
+    },
+    "popular board game": {
+      "price": 42000,
+      "shops": [
+        "kst"
+      ],
+      "weekly": 1
+    },
+    "flowery comb": {
+      "price": 17000,
+      "shops": [
+        "high"
+      ],
+      "weekly": 1
+    },
+    "deluxe air fryer": {
+      "price": 16600,
+      "shops": [
+        "aki"
+      ],
+      "weekly": 1
+    },
+    "advanced sewing tool set": {
+      "price": 9800,
+      "shops": [
+        "kst"
+      ],
+      "weekly": 1
+    },
+    "eyestrain eyedrops": {
+      "price": 8000,
+      "shops": [
+        "aoh"
+      ],
+      "weekly": 2
+    },
+    "doctor play set": {
+      "price": 5800,
+      "shops": [
+        "tok"
+      ],
+      "weekly": 3
+    },
+    "kitchen goods set": {
+      "price": 4900,
+      "shops": [
+        "mart"
+      ],
+      "weekly": 2
+    },
+    "strawberry bento box": {
+      "price": 3200,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 2
+    },
+    "burn aid kit": {
+      "price": 2800,
+      "shops": [
+        "aoh"
+      ],
+      "weekly": 3
+    },
+    "home organization guide": {
+      "price": 1680,
+      "shops": [
+        "kst"
+      ],
+      "weekly": 5
+    },
+    "vanilla perfume": {
+      "price": 76000,
+      "shops": [
+        "body"
+      ],
+      "weekly": 1
+    },
+    "hi-tech headphones": {
+      "price": 23800,
+      "shops": [
+        "aki"
+      ],
+      "weekly": 1,
+      "arcade": 4760
+    },
+    "big jellyfish plushie": {
+      "price": 19600,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 1
+    },
+    "crimson lipstick": {
+      "price": 6000,
+      "shops": [
+        "body"
+      ],
+      "weekly": 2
+    },
+    "cartoon eye mask": {
+      "price": 5880,
+      "shops": [
+        "tok"
+      ],
+      "weekly": 2
+    },
+    "omni-vitamins": {
+      "price": 4500,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 2
+    },
+    "vitamin drink set": {
+      "price": 1680,
+      "shops": [
+        "vend"
+      ],
+      "weekly": 1
+    },
+    "weathered teru teru bozu": {
+      "price": 800,
+      "shops": [
+        "high"
+      ],
+      "weekly": 7
+    },
+    "fashion magazine": {
+      "price": 500,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 5
+    },
+    "shonen manga weekly": {
+      "price": 480,
+      "shops": [
+        "s777"
+      ],
+      "weekly": 5
+    },
+    "mini electric keyboard": {
+      "price": 40000,
+      "shops": [
+        "aki"
+      ],
+      "weekly": 1
+    },
+    "mini speaker": {
+      "price": 36000,
+      "shops": [
+        "taisho",
+        "aki"
+      ],
+      "weekly": 1
+    },
+    "mini cotton candy maker": {
+      "price": 21800,
+      "shops": [
+        "aki"
+      ],
+      "weekly": 1
+    },
+    "uji matcha flan set": {
+      "price": 12000,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 1
+    },
+    "pop music catalog": {
+      "price": 6000,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 3
+    },
+    "classic record": {
+      "price": 5400,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 2
+    },
+    "soft blanket": {
+      "price": 3600,
+      "shops": [
+        "tok"
+      ],
+      "weekly": 3
+    },
+    "idol keychain": {
+      "price": 2000,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 5
+    },
+    "gossip weekly": {
+      "price": 500,
+      "shops": [
+        "s777"
+      ],
+      "weekly": 5
+    },
+    "luxury sports watch": {
+      "price": 36800,
+      "shops": [
+        "cry",
+        "aki"
+      ],
+      "weekly": 1
+    },
+    "fire truck figurine": {
+      "price": 14000,
+      "shops": [
+        "tok"
+      ],
+      "weekly": 1
+    },
+    "3d cactus puzzle": {
+      "price": 10000,
+      "shops": [
+        "high"
+      ],
+      "weekly": 2
+    },
+    "burger cushion": {
+      "price": 8000,
+      "shops": [
+        "s777",
+        "tok"
+      ],
+      "weekly": 1,
+      "arcade": 1600
+    },
+    "super loud alarm clock": {
+      "price": 7000,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 1
+    },
+    "insulation clamp": {
+      "price": 6800,
+      "shops": [
+        "aki"
+      ],
+      "weekly": 2
+    },
+    "protective sports gear": {
+      "price": 2800,
+      "shops": [
+        "s777"
+      ],
+      "weekly": 3
+    },
+    "buildable model car": {
+      "price": 32800,
+      "shops": [
+        "tok"
+      ],
+      "weekly": 1,
+      "arcade": 6560
+    },
+    "premiere cd": {
+      "price": 18600,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 1,
+      "arcade": 3720
+    },
+    "featherman figure": {
+      "price": 12600,
+      "shops": [
+        "tok"
+      ],
+      "weekly": 1,
+      "arcade": 2520
+    },
+    "fighting tournament collection": {
+      "price": 7600,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 3,
+      "arcade": 1520
+    },
+    "fuwamokko-kun doll": {
+      "price": 6800,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 1,
+      "arcade": 1360
+    },
+    "kids' anime body pillow": {
+      "price": 4000,
+      "shops": [
+        "high",
+        "tok"
+      ],
+      "weekly": 3,
+      "arcade": 800
+    },
+    "anime character pin": {
+      "price": 3500,
+      "shops": [
+        "roc",
+        "tok"
+      ],
+      "weekly": 3,
+      "arcade": 700
+    },
+    "rose bath set": {
+      "price": 3200,
+      "shops": [
+        "body"
+      ],
+      "weekly": 4,
+      "arcade": 640
+    },
+    "auto sports magazine": {
+      "price": 1000,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 5,
+      "arcade": 200
+    },
+    "gag glasses": {
+      "price": 30000,
+      "shops": [
+        "37"
+      ],
+      "weekly": 1
+    },
+    "choker": {
+      "price": 18000,
+      "shops": [
+        "cry"
+      ],
+      "weekly": 1
+    },
+    "smart planter": {
+      "price": 8800,
+      "shops": [
+        "flo"
+      ],
+      "weekly": 2
+    },
+    "shichi-kun doll": {
+      "price": 7800,
+      "shops": [
+        "s777"
+      ],
+      "weekly": 3,
+      "arcade": 1560
+    },
+    "sports cap": {
+      "price": 3500,
+      "shops": [
+        "mart"
+      ],
+      "weekly": 4
+    },
+    "balloon art set": {
+      "price": 2680,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 4
+    },
+    "sports earphones": {
+      "price": 18800,
+      "shops": [
+        "kst",
+        "aki"
+      ],
+      "weekly": 1
+    },
+    "maid figurine": {
+      "price": 15800,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 1,
+      "arcade": 3160
+    },
+    "high-quality yoga mat": {
+      "price": 7000,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 3
+    },
+    "japanese book cover": {
+      "price": 3000,
+      "shops": [
+        "high"
+      ],
+      "weekly": 4
+    },
+    "snowflake keychain": {
+      "price": 3000,
+      "shops": [
+        "37"
+      ],
+      "weekly": 3
+    },
+    "deluxe camera drone": {
+      "price": 33000,
+      "shops": [
+        "taisho",
+        "aki"
+      ],
+      "weekly": 1
+    },
+    "dress-up doll": {
+      "price": 16000,
+      "shops": [
+        "high"
+      ],
+      "weekly": 1,
+      "arcade": 3200
+    },
+    "luxury dollhouse": {
+      "price": 9000,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 1,
+      "arcade": 1800
+    },
+    "classic psychology series": {
+      "price": 4500,
+      "shops": [
+        "kst"
+      ],
+      "weekly": 3
+    },
+    "classic fairy tales": {
+      "price": 3800,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 4
+    },
+    "luxury aroma set": {
+      "price": 3800,
+      "shops": [
+        "body"
+      ],
+      "weekly": 3
+    },
+    "character apron": {
+      "price": 1600,
+      "shops": [
+        "mart"
+      ],
+      "weekly": 5
+    },
+    "moonlight brooch": {
+      "price": 18800,
+      "shops": [
+        "kyo"
+      ],
+      "weekly": 1
+    },
+    "simple makeup pouch": {
+      "price": 5500,
+      "shops": [
+        "body"
+      ],
+      "weekly": 2
+    },
+    "antique tray": {
+      "price": 4000,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 3
+    },
+    "black mug": {
+      "price": 1800,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 5
+    },
+    "retro ramune set": {
+      "price": 1480,
+      "shops": [
+        "vend"
+      ],
+      "weekly": 3
+    },
+    "electric toothbrush": {
+      "price": 29800,
+      "shops": [
+        "n777",
+        "aki"
+      ],
+      "weekly": 1
+    },
+    "harmonica": {
+      "price": 21800,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 1
+    },
+    "guitar care set": {
+      "price": 6000,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 3
+    },
+    "chocostick value pack": {
+      "price": 4890,
+      "shops": [
+        "mart"
+      ],
+      "weekly": 2
+    },
+    "music box": {
+      "price": 4800,
+      "shops": [
+        "kst"
+      ],
+      "weekly": 3
+    },
+    "heart-shaped hand mirror": {
+      "price": 1200,
+      "shops": [
+        "kyo"
+      ],
+      "weekly": 4
+    },
+    "heart ring": {
+      "price": 88000,
+      "shops": [
+        "tsuru"
+      ],
+      "weekly": 1
+    },
+    "cat hairpin": {
+      "price": 4000,
+      "shops": [
+        "37"
+      ],
+      "weekly": 3
+    },
+    "part-time job magazine": {
+      "price": 800,
+      "shops": [
+        "mur"
+      ],
+      "weekly": 5
+    },
+    "digital camera": {
+      "price": 39800,
+      "shops": [
+        "taisho",
+        "aki"
+      ],
+      "weekly": 1
+    },
+    "paranormal vhs": {
+      "price": 32000,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 1
+    },
+    "puzzle rings": {
+      "price": 4700,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 2
+    },
+    "japanese sweets set": {
+      "price": 3800,
+      "shops": [
+        "mart"
+      ],
+      "weekly": 3
+    },
+    "black-framed glasses": {
+      "price": 3560,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 3
+    },
+    "idol photo set": {
+      "price": 3200,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 3
+    },
+    "mixed nuts": {
+      "price": 2800,
+      "shops": [
+        "mart"
+      ],
+      "weekly": 4
+    },
+    "kendama": {
+      "price": 2400,
+      "shops": [
+        "high"
+      ],
+      "weekly": 6
+    },
+    "pearl earrings": {
+      "price": 28000,
+      "shops": [
+        "kyo",
+        "cry"
+      ],
+      "weekly": 1
+    },
+    "ume fan": {
+      "price": 12800,
+      "shops": [
+        "high"
+      ],
+      "weekly": 2
+    },
+    "baseball team mascot bear": {
+      "price": 5800,
+      "shops": [
+        "mart"
+      ],
+      "weekly": 1,
+      "arcade": 1160
+    },
+    "motorbike figure": {
+      "price": 4800,
+      "shops": [
+        "roc",
+        "tok"
+      ],
+      "weekly": 3
+    },
+    "alloy baseball bat": {
+      "price": 11000,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 2
+    },
+    "goat uniform": {
+      "price": 8900,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 3
+    },
+    "baseball gloves": {
+      "price": 6900,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 3
+    },
+    "sports towel": {
+      "price": 3000,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 4
+    },
+    "sumo wrestler stickers": {
+      "price": 1600,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 5
+    },
+    "gourmet food tour guide": {
+      "price": 700,
+      "shops": [
+        "s777"
+      ],
+      "weekly": 5
+    },
+    "shoulder bag": {
+      "price": 26800,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 1
+    },
+    "classical theatre plays": {
+      "price": 9600,
+      "shops": [
+        "kst"
+      ],
+      "weekly": 1
+    },
+    "famous rajugo performances dvd": {
+      "price": 3000,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 3
+    },
+    "high-capacity thermos": {
+      "price": 3000,
+      "shops": [
+        "mart"
+      ],
+      "weekly": 3
+    },
+    "lozenge pack": {
+      "price": 1800,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 5
+    },
+    "men's sun hat": {
+      "price": 1600,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 8
+    },
+    "neck relief": {
+      "price": 32000,
+      "shops": [
+        "aki"
+      ],
+      "weekly": 1
+    },
+    "sandbag": {
+      "price": 20000,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 1
+    },
+    "exclusive fountain pen": {
+      "price": 10000,
+      "shops": [
+        "roc",
+        "kst"
+      ],
+      "weekly": 1
+    },
+    "handmade book cover": {
+      "price": 3000,
+      "shops": [
+        "s777"
+      ],
+      "weekly": 3
+    },
+    "pointer stick set": {
+      "price": 2000,
+      "shops": [
+        "kst"
+      ],
+      "weekly": 5
+    },
+    "wrist weights": {
+      "price": 6800,
+      "shops": [
+        "37"
+      ],
+      "weekly": 2
+    },
+    "stylish plant guide": {
+      "price": 5500,
+      "shops": [
+        "kst"
+      ],
+      "weekly": 3
+    },
+    "soldier figure": {
+      "price": 20000,
+      "shops": [
+        "roc",
+        "tok"
+      ],
+      "weekly": 1
+    },
+    "designer shades": {
+      "price": 18000,
+      "shops": [
+        "37"
+      ],
+      "weekly": 1
+    },
+    "fluffy cushion": {
+      "price": 6500,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 1
+    },
+    "48-sided 3d puzzle": {
+      "price": 5800,
+      "shops": [
+        "n777"
+      ],
+      "weekly": 1
+    },
+    "sharpshooter's secrets": {
+      "price": 4500,
+      "shops": [
+        "kst",
+        "baron"
+      ],
+      "weekly": 3
+    },
+    "face beautifier": {
+      "price": 9800,
+      "shops": [
+        "body"
+      ],
+      "weekly": 1
+    },
+    "silver bangle": {
+      "price": 78000,
+      "shops": [
+        "tsuru"
+      ],
+      "weekly": 1
+    },
+    "leather pen case": {
+      "price": 2800,
+      "shops": [
+        "mart",
+        "kst"
+      ],
+      "weekly": 3
+    },
+    "worldly cup noodles set": {
+      "price": 3480,
+      "shops": [
+        "mur"
+      ],
+      "weekly": 3
+    },
+    "pen light": {
+      "price": 2400,
+      "shops": [
+        "roc"
+      ],
+      "weekly": 5
+    },
+    "idol coaster": {
+      "price": 1500,
+      "shops": [
+        "taisho"
+      ],
+      "weekly": 10
+    }
+  },
+  "craft": {
+    "basil sachet": {
+      "price": 7320,
+      "recipe": "6 базиликов и шёлковый мешочек"
+    },
+    "balsam handkerchief": {
+      "price": 7220,
+      "recipe": "6 бальзаминов и белый платок"
+    },
+    "osmanthus bouquet": {
+      "price": 2097,
+      "recipe": "космея, 2 османтуса и нарядная упаковка"
+    },
+    "camellia tea": {
+      "price": 1337,
+      "recipe": "4 камелии и нарядная упаковка"
+    },
+    "daisy potpourri": {
+      "price": 980,
+      "recipe": "6 маргариток и простая упаковка"
+    },
+    "osmanthus tea": {
+      "price": 1417,
+      "recipe": "4 османтуса и нарядная упаковка"
+    },
+    "sunflower seeds": {
+      "price": 1010,
+      "recipe": "6 подсолнухов и простая упаковка"
+    },
+    "jasmine tea": {
+      "price": 1025,
+      "recipe": "6 жасминов и простая упаковка"
+    },
+    "preserved flower": {
+      "price": 1394,
+      "recipe": "4 лилии и нарядная упаковка"
+    },
+    "lemon myrtle tea": {
+      "price": 7130,
+      "recipe": "6 лимонных миртов и простая упаковка"
+    },
+    "violet bouquet": {
+      "price": 2092,
+      "recipe": "фиалка, 2 лилии и нарядная упаковка"
+    }
+  },
+  "alias": {
+    "blues harp / harmonica": "harmonica",
+    "omni-vitamin": "omni-vitamins"
+  }
+}

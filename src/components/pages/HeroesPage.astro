@@ -1,0 +1,21 @@
+---
+import { GRAPH, heroes } from '~/lib/data';
+import { fit, looks, portrait, size } from '~/lib/images';
+import { PARTS } from '~/lib/parts';
+import type { PartId } from '~/lib/schema';
+import Catalog from '../hero/Catalog.svelte';
+interface Props { part: PartId; lead: string }
+const { part: pid, lead } = Astro.props;
+const part = PARTS[pid];
+const { cast } = GRAPH[pid];
+const all = heroes(pid);
+const cards = cast.people.map((p) => {
+  const h = all.get(p.id);
+  if (part.bust) size(`${part.img}bust/${p.id}`);
+  const src = h ? portrait(part, p, h) : `${part.img}bust/${p.id}`;
+  return { ...p, ready: !!h, portrait: src, low: !!h && !!looks(p, h) && fit(src).includes('low') };
+});
+---
+<div class="roster">
+  <Catalog client:load part={part} lead={lead} cards={cards} groups={cast.groups} love={cast.romance.map((r) => r.id)} />
+</div>

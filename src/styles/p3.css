@@ -1,0 +1,157 @@
+/* Persona 3: луна и вода. Ложится поверх style.css: раскладка общая, облик свой. */
+@font-face{font-family:Jost;src:url(../assets/fonts/jost-cyrillic.woff2) format("woff2");font-weight:300 800;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Jost;src:url(../assets/fonts/jost-latin.woff2) format("woff2");font-weight:300 800;unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Jost;font-style:italic;src:url(../assets/fonts/jost-i-cyrillic.woff2) format("woff2");font-weight:300 800;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Jost;font-style:italic;src:url(../assets/fonts/jost-i-latin.woff2) format("woff2");font-weight:300 800;unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+:root{--slim:Jost,"Century Gothic",sans-serif;--dots:linear-gradient(#0000,#0000);--red:#1666ea;--ink:#04102f;--coal:#0a1d52;--line:#27468f;--paper:#eaf8ff;--dim:#a8c5ec;--gold:#8be6ff;--love:#ff86bd;
+--sky1:#1559dd;--sky2:#06195a;--moon:#f4fcff;--moon2:#a9dcf6;--sea1:#1f9fec;--sea2:#0c49bd;--sea3:#04102f;--deep:#0a2a86;
+--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C150-10 150-10 300 30S450 70 600 30V60H0Z'/%3E%3C/svg%3E");
+--slant:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+/* Спойлеры открыты — наступил Тёмный час: зелёное небо и красная вода. */
+.spoiled{--red:#11804a;--ink:#03130f;--coal:#0b2a20;--line:#28594a;--paper:#f0ffe9;--dim:#a9ccb8;--gold:#d5ff6b;--sky1:#1d8a55;--sky2:#042a20;--moon:#f3ff9c;--moon2:#a9d64f;--sea1:#a01d34;--sea2:#650f24;--sea3:#03130f;--deep:#0c4431}
+::selection{background:var(--gold);color:#04102f}html{scrollbar-color:var(--red) var(--ink)}
+body{background:var(--ink)}
+h2,h3,h4,.logo b{font-family:var(--slim)}
+
+/* шапка */
+.top{background:var(--ink)}
+.top::after{height:12px;background:var(--ink);clip-path:none;-webkit-mask:var(--wave) 0 0/300px 12px repeat-x;mask:var(--wave) 0 0/300px 12px repeat-x;transform:scaleY(-1)}
+.logo b{font:italic 700 21px/1 var(--slim);color:#04102f;background:radial-gradient(circle at 36% 32%,var(--moon),var(--moon2));width:46px;height:46px;padding:0 3px 0 0;border-radius:50%;display:grid;place-items:center;transform:none}
+nav a{font:italic 500 19px/1 var(--slim);padding:12px 20px 13px}nav a.hot{color:#04102f}
+.shard::before{background:var(--paper);clip-path:var(--slant);transform:none}
+.ico{color:var(--dim)}.spoil{clip-path:var(--slant);padding:10px 22px;background:var(--coal);box-shadow:none}.spoil:hover{box-shadow:none;background:var(--red)}
+#spoil[aria-pressed=true]{color:#04102f}footer{background:var(--ink)}
+
+/* переход: волна проходит снизу вверх, за ней уже новая страница */
+.blade{position:fixed;left:0;top:-10vh;width:100%;height:120vh;z-index:30;pointer-events:none;background:linear-gradient(var(--sea1),var(--sea2) 40% 70%,var(--sea1));clip-path:none;-webkit-mask:var(--wave) 0 0/max(600px,50vw) 9vh repeat-x,linear-gradient(#000,#000) 0 8.9vh/100% 102.2vh no-repeat;mask:var(--wave) 0 0/max(600px,50vw) 9vh repeat-x,linear-gradient(#000,#000) 0 8.9vh/100% 102.2vh no-repeat}
+.cutting .blade{left:0;top:-10vh;width:100%;height:120vh;background:linear-gradient(var(--sea1),var(--sea2) 40% 70%,var(--sea1));clip-path:none}
+::view-transition-new(root){animation:flood .72s cubic-bezier(.45,0,.25,1) both}
+::view-transition-new(blade){animation:surge .72s cubic-bezier(.45,0,.25,1) both}
+@keyframes flood{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes surge{from{transform:translateY(120vh)}to{transform:translateY(-122vh)}}
+.arrive .blade{display:block;animation:ebb .85s cubic-bezier(.5,0,.2,1) both}@keyframes ebb{to{transform:translateY(-122vh)}}
+
+/* заголовок страницы: чистый наклонный шрифт, буквы всплывают */
+.cut{font:italic 600 clamp(38px,5.6vw,78px)/1.02 var(--slim);letter-spacing:-.025em;gap:.05em .26em}
+.cut i,.cut .c1,.cut .c2,.cut .c3,.cut .c4{all:unset;color:#fff;font:inherit}
+.btn{font:italic 600 19px/1 var(--slim);padding:15px 30px 16px;clip-path:var(--slant)}.btn:hover,.btn:focus-visible{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,12px 100%)}.btn:hover{background:#0f52c4}.spoiled .btn:not(.ghost):hover{background:#0c6338}
+.btn.ghost,.btn.ghost:hover{color:#04102f}
+.chip{background:var(--coal);clip-path:var(--slant);padding:10px 22px}.chip[aria-pressed=true]{color:#04102f}
+.face{background:linear-gradient(var(--moon),var(--moon2))}
+input[type=search]{background:var(--ink);border:1px solid var(--dim);border-radius:0}
+.secret summary{border:1px solid var(--dim);clip-path:none;background:var(--coal)}
+
+/* карта: луна, два круга и море */
+.mapview{background:radial-gradient(circle at 37% 48%,var(--sky1),var(--sky2) 62%);overflow:clip}
+.mapview::before,.mapview::after{content:"";position:absolute;inset:auto auto 0 0;width:calc(100% + 900px);-webkit-mask:var(--wave) 0 0/900px 44px repeat-x,linear-gradient(#000,#000) 0 43px/100% 100% no-repeat;mask:var(--wave) 0 0/900px 44px repeat-x,linear-gradient(#000,#000) 0 43px/100% 100% no-repeat}
+.mapview::before{z-index:-1;height:25%;background:linear-gradient(var(--sea1),var(--sea2))}
+.mapview::after{z-index:-1;height:15%;left:-450px;background:linear-gradient(var(--sea2),var(--sea3))}
+.web{max-width:min(1040px,calc(100vh - 84px))}
+.orbit{fill:none;stroke:#fff;stroke-opacity:.26;stroke-width:1.5}.small .orbit{stroke-width:1}
+.glow{fill:var(--moon);fill-opacity:.13}.m1{stop-color:var(--moon)}.m2{stop-color:var(--moon2)}
+.ball{fill:url(#moon)}.sea circle{fill:var(--moon2);opacity:.6}
+.mid.moon text{font:italic 600 27px var(--slim);fill:#04102f}
+.node .rim,.g-foes .rim,.g-velvet .rim{fill:url(#moon);stroke:#fff;stroke-width:3}.node:hover .rim,.node:focus-visible .rim,.me .rim{stroke:var(--gold);stroke-width:6}
+.g-strega .rim{stroke:#c9ff5e}.g-velvet .rim{stroke:#5b8dff}.center .rim{stroke:var(--moon);stroke-width:10}
+.g-kirijo .rim{stroke:#ffb84d}.g-other .rim{stroke:#b9a4ff}
+.nm.mid-a{font:italic 600 20px var(--slim);stroke:var(--sky2);stroke-width:5px;paint-order:stroke}.small .nm.mid-a{font-size:14px;stroke:var(--sky2)}
+.dim{opacity:.3}
+.panel{background:var(--ink)}.panel h2{font:italic 600 33px/1.05 var(--slim)}.panel h3{font:italic 600 18px/1.2 var(--slim);clip-path:var(--slant);padding:5px 22px 6px 20px}.panel h3 small{font-size:15px}
+#hits{background:var(--ink)}.strip .on .face{outline-color:var(--gold)}.legend i{height:3px}
+
+/* каталог: карточки, в которых поднимается вода */
+.roster,.roster>.page{display:grid;grid-template-columns:minmax(0,1fr)}.roster>.page{width:min(1280px,100%);margin:0 auto;padding:48px 24px 72px}.roster .lead{max-width:60ch}
+.cards,.roster .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px;padding:0;overflow:visible}
+.cards li:not(.grp){margin:0}.grp,.grp:first-child{grid-column:1/-1;margin:14px 0 -6px}.page .grp h2{rotate:none}
+.cards li:not(.grp){content-visibility:auto;contain-intrinsic-height:auto 440px}.card{display:block;width:auto;height:100%;padding:0;rotate:none}.card::before,.card:hover::before{display:none}
+.bust{display:block;position:relative;height:270px;overflow:hidden;isolation:isolate;background:linear-gradient(var(--deep),var(--sky1));clip-path:polygon(26px 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.bust::before{content:"";position:absolute;z-index:-2;width:150px;height:150px;border-radius:50%;left:50%;top:26px;translate:-50% 0;background:radial-gradient(circle at 36% 32%,var(--moon),var(--moon2));opacity:.3}
+.bust::after{content:"";position:absolute;z-index:-1;inset:0 -300px -10px 0;background:linear-gradient(var(--sea1),var(--sea2));-webkit-mask:var(--wave) 0 0/300px 20px repeat-x,linear-gradient(#000,#000) 0 19px/100% 100% no-repeat;mask:var(--wave) 0 0/300px 20px repeat-x,linear-gradient(#000,#000) 0 19px/100% 100% no-repeat;transform:translateY(76%)}
+.bust img{position:absolute;inset:auto 0 0;margin:auto;width:100%;height:94%;object-fit:contain;object-position:50% 100%}
+.card:hover .bust::after,.card:focus-visible .bust::after{transform:translate(-120px,8%)}.card:hover .bust::before{opacity:1}
+.card .t,.card.hot .t{display:block;translate:none;margin-top:12px}.card b{font:italic 600 23px/1.1 var(--slim);white-space:normal}.card em,.card:hover em{font-size:14px;font-weight:400;color:var(--dim);margin-top:4px}.card.hot b{color:inherit}.card.hot em{color:var(--dim)}
+.card .d{display:block;margin-top:8px;font-size:15px}.card .go{display:none}.card.ready .go{display:block;width:fit-content;margin-top:10px;font:italic 600 16px/1 var(--slim);color:#04102f;background:var(--paper);padding:8px 18px 9px;clip-path:var(--slant)}
+
+/* страница героя: фигура стоит в воде на фоне луны */
+.hero .slab{grid-template-columns:7fr 5fr;gap:24px 56px;min-height:min(960px,calc(100vh - 68px));padding-bottom:150px;background:linear-gradient(var(--sky1),var(--sky2) 78%);overflow:clip}
+.hero .slab::before{z-index:-2;clip-path:none;inset:auto;right:max(-40px,calc((100vw - 1500px)/2));top:36px;width:min(640px,46vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 31% 27%,var(--moon2) 0 5%,#0000 5.2%),radial-gradient(circle at 66% 66%,var(--moon2) 0 8%,#0000 8.2%),radial-gradient(circle at 25% 63%,var(--moon2) 0 3.5%,#0000 3.7%),radial-gradient(circle at 36% 32%,var(--moon),var(--moon2))}
+.hero .slab::after{z-index:2;clip-path:none;inset:auto -900px 0 0;height:118px;background:linear-gradient(var(--sea1),var(--sea2) 45%,var(--ink));-webkit-mask:var(--wave) 0 0/900px 40px repeat-x,linear-gradient(#000,#000) 0 39px/100% 100% no-repeat;mask:var(--wave) 0 0/900px 40px repeat-x,linear-gradient(#000,#000) 0 39px/100% 100% no-repeat}
+.hero .slab .codename{z-index:-1;left:auto;right:2vw;bottom:96px;font:italic 700 min(15vw,calc(96vw/var(--n)))/.8 var(--slim);letter-spacing:-.04em;color:var(--deep);rotate:none;text-transform:none}
+.art{order:2;align-self:stretch;position:absolute;z-index:1;right:max(4vw,calc((100vw - 1330px)/2));top:26px;bottom:0;width:min(500px,38vw);display:block}
+.art img{position:absolute;left:50%;top:0;translate:-50% 0;height:var(--h,186%);max-width:none;filter:none}.art img[src*="-alt"]{height:var(--h2,112%)}
+[data-hero=yukari]{--h:158%;--m:640px}[data-hero=takaya]{--h:126%;--m:560px}[data-hero=koromaru]{--h:112%;--m:500px}[data-hero=eiichiro]{--h:100%;--m:480px}[data-hero=elizabeth]{--h2:92%;--m2:350px}
+[data-hero=takeharu]{--h:86%;--m:400px}[data-hero=igor]{--h:78%;--m:350px}[data-hero=yuko]{--h:88%;--h2:88%;--m:420px;--m2:420px}[data-hero=chihiro]{--h:80%;--h2:80%;--m:400px;--m2:400px}
+:is([data-hero=takeharu],[data-hero=igor],[data-hero=yuko],[data-hero=chihiro]) .art img{top:auto;bottom:70px}
+.art .swap{position:absolute;z-index:3;left:50%;bottom:26px;translate:-50% 0}.swap .chip{font:italic 600 17px/1 var(--slim);padding:12px 22px 13px;background:var(--ink)}
+.hero .slab>.intro{grid-column:1;padding-top:6px}.native{color:var(--gold)}
+.facts dt{color:var(--dim)}
+.eyes{margin:0;display:block;height:min(38vw,560px);background:var(--sea2);overflow:hidden}.eyes img,.eyes.tall img{width:108%;max-width:none;margin:0 -4%;height:100%;object-fit:cover;object-position:50% 42%;clip-path:none}
+.eyes::after{content:"";position:absolute;inset:auto 0 -1px;height:34px;background:var(--ink);-webkit-mask:var(--wave) 0 0/900px 34px repeat-x;mask:var(--wave) 0 0/900px 34px repeat-x}
+
+/* текст */
+.page h2{font:italic 600 clamp(29px,3vw,40px)/1.1 var(--slim);background:none;clip-path:none;rotate:none;margin:22px 0 16px;padding:0 0 15px;position:relative}
+.page h2::after{content:"";position:absolute;left:0;bottom:0;width:96px;height:7px;background:var(--sea1);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 7'%3E%3Cpath d='M0 3.5C8-.5 8-.5 16 3.5S24 7.5 32 3.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 0 0/32px 7px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 7'%3E%3Cpath d='M0 3.5C8-.5 8-.5 16 3.5S24 7.5 32 3.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 0 0/32px 7px repeat-x}
+.cols h2,.bond h2{margin-bottom:6px}
+.tags li,.tags li:nth-child(3n+2){background:var(--deep);color:#fff;box-shadow:none;clip-path:var(--slant);padding:7px 20px 8px}
+/* каждая глава биографии — своя фаза луны, к последней луна полная */
+.bit{border:0;padding:0 0 10px;grid-template-columns:300px minmax(0,1fr)}.bit h3{font:italic 600 23px/1.15 var(--slim);display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center;align-self:start}
+.bit h3::before{content:"";width:44px;height:44px;border-radius:50%;background:var(--coal);box-shadow:inset -5px 0 0 0 var(--moon2)}
+.bit:nth-child(2) h3::before{box-shadow:inset -14px 0 0 0 var(--moon2)}.bit:nth-child(3) h3::before{box-shadow:none;background:linear-gradient(90deg,var(--coal) 50%,var(--moon2) 50%)}.bit:nth-child(4) h3::before{background:var(--moon2);box-shadow:inset 14px 0 0 0 var(--coal)}.bit:nth-child(5) h3::before{background:var(--moon2);box-shadow:inset 5px 0 0 0 var(--coal)}.bit:nth-child(n+6) h3::before,.bit:last-child h3::before{box-shadow:0 0 0 5px color-mix(in srgb,var(--moon) 22%,#0000);background:var(--moon)}
+.ties li{border-top-width:2px}.ties b{font:italic 600 20px/1.2 var(--slim)}
+.album{gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.album li,.album li:nth-child(3n+1),.album li:nth-child(3n+2),.album li:nth-child(5n){rotate:none}
+.pic,.pic:hover{background:var(--coal);color:var(--paper);padding:0}.pic img{background:linear-gradient(var(--sky1),var(--sea1))}.pic:hover span{background:var(--paper);color:#04102f}.pic span{padding:11px 14px 13px}
+.dots li::before{border-radius:50%;background:var(--moon2);transform:none}
+dialog::backdrop{background:color-mix(in srgb,var(--ink) 93%,#0000)}dialog button{background:var(--ink)}
+
+@media (max-width:1180px){.cards,.roster .cards{grid-template-columns:repeat(4,minmax(0,1fr))}nav a{padding:12px 16px 13px}}
+@media (max-width:900px){nav a{font-size:18px;padding:11px 16px 12px}.cards,.roster .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero .slab{grid-template-columns:minmax(0,1fr);padding:0 16px 28px;min-height:0;background:linear-gradient(var(--sky1),var(--sky2) 440px,var(--ink) 441px)}.hero .slab::before{width:350px;right:auto;left:50%;top:22px;translate:-50% 0}.hero .slab::after{inset:auto -900px auto -16px;top:400px;height:70px}
+.hero .slab .codename{top:300px;bottom:auto;right:4vw;font-size:min(26vw,calc(150vw/var(--n)))}
+.art{order:0;position:relative;right:auto;top:auto;bottom:auto;width:100%;height:452px;overflow:clip;overflow-clip-margin:0}.art img{height:var(--m,760px)}.art img[src*="-alt"]{height:var(--m2,470px)}:is([data-hero=takeharu],[data-hero=igor],[data-hero=yuko],[data-hero=chihiro]) .art img{bottom:0}.art .swap{bottom:6px}
+.hero .slab>.intro{padding-top:14px}.eyes{height:52vw}.eyes img,.eyes.tall img{width:120%;margin:0 -10%}.bit{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.nm.mid-a{stroke-width:4px}.mapview::before{height:300px;bottom:auto;top:300px}.mapview::after{display:none}.panel{position:relative}.cut{font-size:min(11.5vw,50px,calc(150vw/var(--len,10)))}.album{grid-template-columns:1fr 1fr;gap:10px}}
+@media (max-width:600px){.cards,.roster .cards{grid-template-columns:1fr 1fr;gap:24px 10px}.bust{height:210px;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%)}.card b{font-size:20px}.roster>.page{padding:30px 16px 48px}}
+@media (max-width:480px){.logo b{width:38px;height:38px;font-size:18px;padding:0 3px 0 0}nav a{font-size:17px;padding:11px 12px 12px}.spoil{padding:11px 14px}}
+
+/* движение: всё всплывает и качается, ничего не режет */
+.move{.mapview::before{animation:drift 16s linear infinite}.mapview::after{animation:drift 11s linear infinite reverse}.hero .slab::after{animation:drift 14s linear infinite}
+.bust::after{transition:transform .7s var(--out)}.bust::before{transition:opacity .4s}.eyes{animation:none}.fresh .orbit{animation:fade .8s .1s backwards}.glow{animation:breathe 5s ease-in-out infinite alternate}
+.art [data-art]{animation:surface .8s var(--out) .1s backwards}&[data-from=heroes] .art [data-art]{animation:surface .8s var(--out) .1s backwards}}
+@media (max-width:900px){.move .hero .slab::after{animation:none}}
+@keyframes drift{to{transform:translateX(-900px)}}
+.mapview::after{width:calc(100% + 1350px)}
+@keyframes breathe{to{fill-opacity:.24}}
+@keyframes surface{from{transform:translateY(70px);opacity:0}}
+@keyframes slam{from{opacity:0;transform:translateY(.5em)}}
+@keyframes pop{from{transform:translateY(40px);opacity:0}}
+@keyframes from{from{transform:translateY(22px);opacity:0}}
+@keyframes menu{from{translate:0 40px;opacity:0}}
+/* кнопка облика выше волны, фигура ниже */
+.art{z-index:auto}
+@media (max-width:900px){.hero .slab::before{height:350px}}
+
+:root{--turn:flood .72s cubic-bezier(.45,0,.25,1) both;--turn-blade:surge .72s cubic-bezier(.45,0,.25,1) both}
+/* романы: луна вместо рваной бумаги, волна вместо среза */
+[data-love]>.back{background:none;padding:7px 0;color:var(--dim)}[data-love]>.back:hover{color:#fff}
+.lovehead.slab{padding:20px 0 26px}.lovehead.slab::before{width:auto;right:calc(50% - 50vw);top:-150px;bottom:0;clip-path:none;background:linear-gradient(var(--sky1),var(--sky2) 60%,var(--ink))}
+.lovehead img{filter:none;z-index:1}.lovehead::after{content:"";position:absolute;z-index:-1;left:-20px;top:26px;width:340px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,var(--moon),var(--moon2));opacity:.92}
+.heart{background:var(--coal);clip-path:none;border-radius:50%}.lovehead .facts dt{color:var(--paper)}
+.girls{gap:30px 18px}.shot{clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%);background:radial-gradient(circle at 50% 38%,var(--moon) 0 92px,#0000 93px),linear-gradient(var(--sky1),var(--sky2))}.girls li:nth-child(even) .shot{background:radial-gradient(circle at 50% 38%,var(--moon) 0 92px,#0000 93px),linear-gradient(var(--sky1),var(--sky2))}.shot img{filter:none}
+/* Портреты по пояс: в карточке показываем их целиком, а не крупным планом. */
+.shot img:is([src*="/yuko"],[src*="/chihiro"]){top:auto;bottom:0;height:94%;transform-origin:50% 100%}
+.girl b{rotate:none;clip-path:var(--slant);font:italic 600 24px/1 var(--slim);padding:9px 24px 10px 20px;color:#04102f}
+.tabs{border:0;gap:8px;margin-top:20px}.tabs button{font:italic 600 21px/1 var(--slim);background:var(--coal);clip-path:var(--slant);padding:14px 30px 15px}.tabs button:hover{background:var(--line)}
+.num,.ranks>li:nth-child(even) .num{transform:none;clip-path:none;border-radius:50%;background:var(--coal);color:var(--paper);font:600 25px/60px var(--slim);box-shadow:inset -5px 0 0 var(--moon2)}.ranks>li.soulish .num{background:var(--love);color:#04102f;box-shadow:none}.ranks .got .num{background:var(--gold);color:#04102f;box-shadow:none}
+.ranks h3,.calls h3,.fork h4,.steps b,.dates h3{font-family:var(--slim);font-style:italic;font-weight:600;font-size:23px;line-height:1.2}
+.opts .best{background:color-mix(in srgb,var(--red) 62%,var(--ink))}.opts .best small{color:#dcecff}.tick input{border-radius:50%;border-color:var(--dim);background:var(--ink)}
+.fork section{border-top:0;border-left:4px solid var(--dim)}.fork .soul{border-color:var(--love)}
+.scene{clip-path:none;color:#04102f;border-left:8px solid var(--red);padding:36px clamp(20px,4vw,52px) 40px}.scene h2{padding:0;color:#04102f}.scene h2::after{display:none}.scene .bar{background:#bcd3e8}.scene .step{color:#33507f}
+.answers button{clip-path:none;background:#0a1d52}.answers [disabled]:not(.best):not(.mine){background:#5b6c8f}.answers .best{background:#0b6e4a}.answers .mine{outline-color:var(--red)}.scene .btn.ghost{background:#0a1d52}
+#music .mus-pair>*{clip-path:var(--slant);font:italic 600 18px/1 var(--slim);padding:8px 28px 9px 24px}#music .mus header h2{font:italic 600 21px/1.35 var(--slim)}#music .mus-name,#music .mus-parts button{font:italic 600 20px/1.1 var(--slim)}#music .mus{border-width:2px}
+@media (max-width:760px){.lovehead::after{left:50%;translate:-50% 0;width:290px}}
+
+/* фон: отряд под зелёной луной */
+[data-part=p3]{--art:image-set(url(/img/bg/p3.avif) type("image/avif"),url(/img/bg/p3.webp) type("image/webp"));--at:50% 30%;--leaf:linear-gradient(90deg,#0000,color-mix(in srgb,var(--ink) 95%,#0000) 34px calc(100% - 34px),#0000)}
+.mapview{background:radial-gradient(circle at 37% 48%,color-mix(in srgb,var(--sky1) 84%,#0000),color-mix(in srgb,var(--sky2) 80%,#0000) 62%)}
+@media (max-width:760px){[data-part=p3]{--art:image-set(url(/img/bg/p3-s.avif) type("image/avif"),url(/img/bg/p3-s.webp) type("image/webp"))}}
+@media (min-width:901px){.hero .slab{background:linear-gradient(color-mix(in srgb,var(--sky1) 84%,#0000),color-mix(in srgb,var(--sky2) 80%,#0000) 78%)}}

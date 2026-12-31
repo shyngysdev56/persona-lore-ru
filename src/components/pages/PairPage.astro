@@ -1,0 +1,71 @@
+---
+/** Страница пары: что каждый думает о другом и где они встречались. */
+import { GRAPH, heroes, PAIRS, STORY } from '~/lib/data';
+import { fit } from '~/lib/images';
+import type { Person } from '~/lib/schema';
+import Pic from '../ui/Pic.svelte';
+import Secret from '../ui/Secret.astro';
+interface Props { a: string; b: string }
+const { a, b } = Astro.props;
+const graph = GRAPH.p5x;
+const [p, q] = [graph.person(a), graph.person(b)];
+const ties = graph.between(a, b, true);
+const secret = ties.every((l) => l.spoiler);
+const found = PAIRS.find((x) => (x.a === a && x.b === b) || (x.a === b && x.b === a));
+const d = found && (found.a === a ? { a: found.viewA, b: found.viewB, when: found.when } : { a: found.viewB, b: found.viewA, when: found.when });
+const all = heroes('p5x');
+const love = [a, b].includes('wonder') ? [a, b].find((x) => all.get(x)?.synergy) : undefined;
+const chapters = STORY.p5x!.chapters;
+/** Предложный падеж имён: «Мотоха о Рико», «Нагиса о Луфеле». */
+const CASE: Record<string, string> = { wonder: 'Нагисе', lufel: 'Луфеле', motoha: 'Мотохе', shun: 'Сюне', yukimi: 'Юкими', kira: 'Кире', katayama: 'Катаяме', merope: 'Меропе', shimotsuna: 'Симоцуне', miyazawa: 'Миядзаве', manaka: 'Манаке', ayaka: 'Аяке', haruna: 'Харуне', runa: 'Руне', sumi: 'Тосии' };
+const about = (x: Person) => CASE[x.id] ?? x.short;
+const views = d ? ([[p, q, d.a], [q, p, d.b]] as const) : [];
+---
+<div class="page duet">
+  <a class="back" href="/p5x/pair/">← Все пары</a>
+  <div class="versus">
+    <a href={`/p5x/hero/${a}/`}><Pic src={`/img/hero/${a}`} alt="" eager class={fit(`/img/hero/${a}`)} /><b>{p.short}</b></a>
+    <i aria-hidden="true">×</i>
+    <a href={`/p5x/hero/${b}/`}><Pic src={`/img/hero/${b}`} alt="" eager class={fit(`/img/hero/${b}`)} /><b>{q.short}</b></a>
+  </div>
+  <h1 class="sr">{p.short} и {q.short}</h1>
+  {secret && <p class="lead if-safe">Их связь — спойлер. Чтобы её увидеть, нажмите «Спойлеры скрыты» вверху страницы.</p>}
+  {ties.map((l) => (
+    <div class:list={['pair', l.spoiler && 'if-spoiled']} data-nosnippet={l.spoiler ? '' : undefined} style={`--t:${graph.cast.linkTypes[l.type]!.color}`}>
+      <strong>{graph.cast.linkTypes[l.type]!.name}{l.spoiler && ' · спойлер'}</strong>
+      <p class="who">{l.role === l.back ? `Друг для друга: ${l.role}` : <>{q.short} — {l.role}{l.back !== '—' && <><br />{p.short} — {l.back}</>}</>}</p>
+      <p>{l.text}</p>
+    </div>
+  ))}
+  <div class:list={['rest', secret && 'if-spoiled']}>
+    {d ? (
+      <>
+        <div class="views">
+          {views.map(([x, y, view]) => (
+            <section>
+              <h2>{x.short} о&nbsp;{about(y)}</h2>
+              {view ? <Secret on={!!view.spoiler} label="Спойлер. Показать"><p>{view.text}</p></Secret> : <p class="none">{x.id === 'wonder' ? 'Нагиса почти всё время молчит. Что он чувствует, решает игрок.' : 'Прямо об этом в источниках не сказано.'}</p>}
+            </section>
+          ))}
+        </div>
+        {d.when.length > 0 && (
+          <>
+            <h2>Где это было</h2>
+            <ol class="meet">
+              {d.when.map((w) => (
+                <li><div class="at">{w.chapter === undefined ? <span>{w.place}</span> : <a href={`/p5x/story/#ch${w.chapter}`}>{chapters[w.chapter]!.n}</a>}</div><div><Secret on={!!w.spoiler} label="Спойлер. Показать"><p>{w.text}</p></Secret></div></li>
+              ))}
+            </ol>
+          </>
+        )}
+        <p class="note">Мысли героев — наш пересказ их поступков и сцен, а не цитаты из игры.</p>
+      </>
+    ) : (
+      <p class="note">{ties[0]?.type === 'what' ? 'Ролики «Что, если?» показывают только состав команды. Что герои там думают друг о друге, не говорится, и мы не стали придумывать.' : 'Отдельных сцен на двоих в источниках пока не нашлось.'}</p>
+    )}
+  </div>
+  <div class="acts">
+    {love && <a class="btn" href={`/p5x/romance/${love}/`}>Роман: как это происходит</a>}
+    <a class="btn ghost" href={`/p5x/#${a}/${b}`}>Показать на карте</a>
+  </div>
+</div>

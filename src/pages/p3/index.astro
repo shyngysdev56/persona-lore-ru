@@ -1,0 +1,10 @@
+---
+import Layout from '~/layouts/LayoutP3.astro';
+import Map from '~/components/map/MapP3.svelte';
+import { heroes } from '~/lib/data';
+const ready = [...heroes('p3').keys()];
+---
+<Layout page="map" title="Карта связей" description="Карта связей героев Persona 3: SEES, Стрега и все, кто живёт рядом с Тёмным часом. Биографии и альбомы на русском.">
+  <h1 class="sr">Карта связей персонажей</h1>
+  <Map client:load ready={ready} />
+</Layout>

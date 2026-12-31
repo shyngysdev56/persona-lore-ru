@@ -1,0 +1,13 @@
+---
+import Layout from '~/layouts/LayoutP5X.astro';
+import Letter from '~/components/fun/Letter.svelte';
+import Cut from '~/components/ui/Cut.svelte';
+---
+<Layout page="play" nav="fun" title="Письмо-вызов" crumbs={[['Развлечения', '/p5x/fun/'], ['Письмо-вызов', '/p5x/fun/letter/']]} description="Составьте письмо-вызов в стиле Фантомных воров и сохраните его картинкой.">
+  <div class="page play">
+    <a class="back" href="/p5x/fun/">← Все развлечения</a>
+    <Cut text="Письмо-вызов" />
+    <p class="lead">Предупреждать цель о краже — дело чести. Напишите, кого вы разоблачаете и за что.</p>
+    <Letter client:load />
+  </div>
+</Layout>

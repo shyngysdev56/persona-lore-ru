@@ -1,0 +1,8 @@
+---
+import '~/styles/base.css';
+import '~/styles/p5.css';
+import Shell, { type PageProps } from './Shell.astro';
+type Props = PageProps;
+const part = 'p5' as const;
+---
+<Shell {...Astro.props} part={part}><slot /></Shell>

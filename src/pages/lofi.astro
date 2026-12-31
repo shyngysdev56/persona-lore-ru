@@ -1,0 +1,43 @@
+---
+/** LOFI на весь экран: герои за своими делами, музыка, звуки, таймер и список дел. */
+import '~/styles/lofi.css';
+import '~/styles/music.css';
+import Lofi from '~/components/lofi/Lofi.svelte';
+import data from '~/content/lofi.json';
+import { EN, HOME, LANG, twins } from '~/lib/lang';
+import { lofi } from '~/lib/schema';
+const { scenes } = lofi.parse(data);
+const title = 'LOFI с героями Persona';
+const description = 'Двенадцать героев Persona 3, 4, 5 и The Phantom X за своими делами на весь экран. Спокойная музыка, шум дождя, таймер и список дел для учёбы и отдыха.';
+const lang = twins(Astro.url.pathname);
+const abs = (p: string) => new URL(p, Astro.site).href;
+---
+<!doctype html>
+<html lang={LANG} class="lofi-page">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={abs(Astro.url.pathname)} />
+<link rel="alternate" hreflang="ru" href={abs(lang.ru)} />
+<link rel="alternate" hreflang="en" href={abs(lang.en)} />
+<meta name="theme-color" content="#0a0a12" />
+<link rel="icon" href="/img/p3/face/igor.webp" />
+<link rel="sitemap" href={`${HOME}sitemap-index.xml`} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={EN ? 'en_US' : 'ru_RU'} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={abs(Astro.url.pathname)} />
+<meta property="og:image" content={abs('/img/og/lofi.jpg')} />
+<meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+<main id="main">
+  <h1 class="vh">{title}</h1>
+  <Lofi client:load scenes={scenes} />
+  <noscript><p>Для этой страницы нужен JavaScript. <a href={HOME}>Все части Persona</a></p></noscript>
+</main>
+</body>
+</html>

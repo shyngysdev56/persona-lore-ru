@@ -1,0 +1,35 @@
+---
+import Layout from '~/layouts/LayoutP5.astro';
+import Heart from '~/components/romance/Heart.svelte';
+import Link from '~/components/romance/Link.svelte';
+import Cut from '~/components/ui/Cut.svelte';
+import Pic from '~/components/ui/Pic.svelte';
+import Sources from '~/components/ui/Sources.astro';
+import { GRAPH, heroes } from '~/lib/data';
+import { snippet } from '~/lib/text';
+
+export async function getStaticPaths() {
+  return [...heroes('p5')].flatMap(([id, hero]) => (hero.link ? [{ params: { id }, props: { hero, link: hero.link } }] : []));
+}
+const { id } = Astro.params;
+const { hero, link: s } = Astro.props;
+const p = GRAPH.p5.person(id);
+---
+<Layout page="love" nav="romance" title={`${p.name}: роман`} cover={`/img/og/p5-${id}.jpg`} crumbs={[['Романы', '/p5/romance/'], [p.name, `/p5/romance/${id}/`]]} description={snippet(`Роман с ${p.en} в Persona 5 Royal: лучшие ответы по рангам и чем всё заканчивается. ${s.arc}`)}>
+  <div class="page love" data-love={id}>
+    <a class="back" href="/p5/romance/">← Все романы</a>
+    <div class="lovehead slab">
+      <Pic src={`/img/p5/hero/${id}`} alt={p.name} eager />
+      <div>
+        <Cut text={`${p.short} и вы`} />
+        <Heart client:load id={id} name={p.name} />
+        <p class="lead">{s.arc}</p>
+        <dl class="facts"><div><dt>Когда</dt><dd>{s.when}</dd></div>{s.stat && <div><dt>Нужная черта</dt><dd>{s.stat}</dd></div>}<div class="wide"><dt>Как начать</dt><dd>{s.unlock}</dd></div><div class="wide"><dt>Как открыть роман</dt><dd>{s.opens}</dd></div>{s.warning && <div class="wide"><dt>Осторожно</dt><dd>{s.warning}</dd></div>}</dl>
+      </div>
+    </div>
+    <p class="note">Здесь пересказана вся линия героини, включая финал.</p>
+    <Link client:load id={id} name={p.short} s={s} game="Persona 5 Royal" />
+    <h2>Источники</h2>
+    <Sources list={hero.sources} />
+  </div>
+</Layout>

@@ -1,0 +1,95 @@
+---
+/** Общая оболочка страниц части: шапка, подвал, мета-данные. Стиль подключает Layout этой части. */
+import { ClientRouter } from 'astro:transitions';
+import '~/styles/music.css';
+import { EN, HOME, LANG, twins } from '~/lib/lang';
+import { PARTS } from '~/lib/parts';
+import type { PartId } from '~/lib/schema';
+
+export interface PageProps {
+  title: string;
+  description: string;
+  /** Вид страницы: map, heroes, hero… */
+  page: string;
+  /** Пункт меню, если он не совпадает с page. */
+  nav?: string;
+  /** Обложка для соцсетей, путь от корня сайта. */
+  cover?: string;
+  noindex?: boolean;
+  /** Хлебные крошки: название и адрес. */
+  crumbs?: [string, string][];
+  jsonld?: Record<string, unknown>;
+}
+type Props = PageProps & { part: PartId };
+const { part: id, title, description, page, nav = page, cover, noindex, crumbs = [], jsonld } = Astro.props;
+const part = PARTS[id];
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(cover ?? (id === 'p5x' ? '/docs/cover.jpg' : `/img/og/${id}.jpg`), Astro.site).href;
+const lang = twins(Astro.url.pathname);
+const abs = (p: string) => new URL(p, Astro.site).href;
+const trail = [['Persona на русском', HOME], [part.game, part.base], ...crumbs] as [string, string][];
+const graph = [
+  { '@type': 'BreadcrumbList', itemListElement: trail.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(item) })) },
+  ...(jsonld ? [jsonld] : []),
+];
+const full = `${title} | ${part.site}`;
+if (noindex) ((globalThis as { __noindex?: Set<string> }).__noindex ??= new Set()).add(Astro.url.pathname);
+---
+<!doctype html>
+<html lang={LANG} data-part={id} data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="ru" href={abs(lang.ru)} />
+    <link rel="alternate" hreflang="en" href={abs(lang.en)} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={part.theme} />
+    <link rel="icon" href={part.icon} />
+    <link rel="sitemap" href={`${HOME}sitemap-index.xml`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={EN ? 'en_US' : 'ru_RU'} />
+    <meta property="og:site_name" content="Persona на русском" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />
+    <script is:inline>
+      /* До первой отрисовки: движение, спойлеры, заставка, приход из Бархатной комнаты. */
+      (function () {
+        var r = document.documentElement, c = r.classList, get = function (s, k) { try { return window[s].getItem(k); } catch (e) { return '1'; } };
+        var m = get('localStorage', 'p5x-motion'), move = m === null ? !matchMedia('(prefers-reduced-motion: reduce)').matches : m === '1';
+        c.toggle('move', move); c.toggle('spoiled', get('localStorage', r.dataset.part + '-spoilers') === '1');
+        if (r.dataset.part === 'p5x' && (!get('localStorage', 'p5x-intro') || (move && !get('sessionStorage', 'p5x-in')))) c.add('await-intro');
+        try { if (sessionStorage.getItem('door') === r.dataset.part && r.dataset.part !== 'p5x') c.add('arrive'); sessionStorage.removeItem('door'); } catch (e) {}
+      })();
+    </script>
+    <ClientRouter fallback="none" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">К содержанию</a>
+    <div class="wall" aria-hidden="true"></div>
+    <header class="top">
+      <a class="ico hub" href={HOME} data-astro-reload aria-label="Все части Persona" title="Все части Persona"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 22V9a7 7 0 0 1 14 0v13h-3V9a4 4 0 0 0-8 0v13Z"></path><path d="M9.5 22V9.5l5-1.5v14Z"></path></svg></a>
+      <a class="logo" href={part.base}><b>{part.logo}</b><span>лор на русском</span></a>
+      <nav class="main" aria-label="Разделы">
+        {part.nav.map((n) => <a href={n.href} aria-current={n.id === nav ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="lang" href={lang.other} hreflang={EN ? 'ru' : 'en'} lang={EN ? 'ru' : 'en'} data-astro-reload data-astro-prefetch="false" aria-label={EN ? '\u041F\u043E-\u0440\u0443\u0441\u0441\u043A\u0438' : 'In English'} title={EN ? '\u041F\u043E-\u0440\u0443\u0441\u0441\u043A\u0438' : 'In English'}>{EN ? 'RU' : 'EN'}</a>
+      <button id="snd" class="ico" type="button" aria-pressed="false" aria-label="Звук меню"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3Z"></path><path class="on" d="M16 8c2.5 2 2.5 6 0 8M19 5c4.5 4 4.5 10 0 14"></path></svg></button>
+      <button id="anim" class="ico" type="button" aria-pressed="false" aria-label="Анимация"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14 2 22 12l-8 10 2-7H9V9h7Z"></path><path class="on" d="M2 7h5M1 12h5M2 17h5"></path></svg></button>
+      <button id="spoil" class="spoil" type="button" aria-pressed="false">Спойлеры скрыты</button>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <i class="blade" aria-hidden="true"></i>
+    <footer>Фанатский сайт. Персонажи и изображения принадлежат {part.rights}. Тексты — собственный пересказ. <a href={`${part.base}about/`}>Источники</a></footer>
+    <script>
+      import '~/client/shell';
+    </script>
+  </body>
+</html>
