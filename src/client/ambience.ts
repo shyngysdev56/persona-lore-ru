@@ -3,7 +3,11 @@ export const SOUNDS = ['rain', 'wind', 'fire', 'waves', 'train', 'crickets'] as 
 export type Sound = (typeof SOUNDS)[number];
 export type Levels = Partial<Record<Sound, number>>;
 
+const TOUCH = ['pointerdown', 'pointerup', 'keydown'] as const;
+/** До первого нажатия на странице браузер не даёт даже создать звук. */
+const early = () => navigator.userActivation?.hasBeenActive === false;
 let ctx: AudioContext | undefined;
+let later: Levels | null = null;
 const on = new Map<Sound, GainNode>();
 
 function ready(): AudioContext {
@@ -11,8 +15,7 @@ function ready(): AudioContext {
     ctx = new AudioContext();
     /* Без нажатия браузер звук не даёт: просыпаемся с первым касанием. */
     const wake = () => { if (ctx!.state === 'suspended') void ctx!.resume(); };
-    addEventListener('pointerdown', wake);
-    addEventListener('keydown', wake);
+    TOUCH.forEach((t) => addEventListener(t, wake));
   }
   if (ctx.state === 'suspended') void ctx.resume();
   return ctx;
@@ -72,7 +75,13 @@ const MAKE: Record<Sound, (c: AudioContext, out: AudioNode) => void> = {
 };
 
 /** Ставит громкость каждого звука, 0–100. Чего нет в списке, то стихает. */
-export function mix(levels: Levels): void {
+export function mix(want: Levels): void {
+  const levels = { ...want };
+  if (early()) {
+    if (!later) TOUCH.forEach((t) => addEventListener(t, begin));
+    later = levels;
+    return;
+  }
   for (const s of SOUNDS) {
     const v = (levels[s] ?? 0) / 100;
     let g = on.get(s);
@@ -89,6 +98,15 @@ export function mix(levels: Levels): void {
     g.gain.cancelScheduledValues(c.currentTime);
     g.gain.setTargetAtTime(v ** 1.6 * 0.7, c.currentTime, 0.35);
   }
+}
+
+/** Первое нажатие: включаем то, что было выбрано в прошлый раз. */
+function begin(): void {
+  if (early() || !later) return;
+  TOUCH.forEach((t) => removeEventListener(t, begin));
+  const levels = later;
+  later = null;
+  mix(levels);
 }
 
 /** Колокольчик таймера: звенит, даже если звук меню выключен. */

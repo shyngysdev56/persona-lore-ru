@@ -131,9 +131,17 @@ async function start(a: HTMLAudioElement): Promise<void> {
   } catch (e) {
     /* Новая песня прервала старую — не ошибка. Без нажатия браузер звук не даёт: просим нажать. */
     const why = (e as DOMException).name;
-    if (why === 'NotAllowedError') { music.playing = false; music.problem = 'blocked'; }
+    if (why === 'NotAllowedError') { music.playing = false; music.problem = 'blocked'; AGAIN.forEach((t) => addEventListener(t, again, true)); }
     else if (why !== 'AbortError') { music.playing = false; music.problem = 'broken'; }
   }
+}
+/** Музыка играла до перехода, а браузер промолчал: продолжаем с первого нажатия где угодно. Кнопки плеера после этого работают как обычно. */
+const AGAIN = ['click', 'keydown'] as const;
+function again(): void {
+  const need = music.problem === 'blocked' && wanted() && !!tape?.getAttribute('src');
+  if (need && navigator.userActivation?.hasBeenActive === false) return;
+  AGAIN.forEach((t) => removeEventListener(t, again, true));
+  if (need) void start(tape!);
 }
 
 export function pause(): void {

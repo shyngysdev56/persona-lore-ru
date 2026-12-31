@@ -62,6 +62,24 @@ test('музыка не прерывается внутри части, а в д
   expect((await saved(page)).id).toBe('p3-train');
 });
 
+test('браузер не дал звук после перехода: музыка продолжается с первого нажатия где угодно', async ({ page }) => {
+  await page.goto('/p4/heroes/');
+  await page.getByRole('button', { name: 'Музыка' }).click();
+  await page.locator('.mus-song').first().click();
+  await sounds(page);
+  await page.goto('/p4/about/');
+  await page.waitForFunction(() => !document.querySelector('astro-island[client="load"][ssr]'));
+  await page.waitForTimeout(500);
+  await page.getByRole('heading', { level: 1 }).click();
+  await expect(page.locator('.mus-eq')).toBeVisible();
+  // Пауза после этого — настоящая пауза: следующее нажатие музыку не включает.
+  await page.getByRole('button', { name: 'Музыка' }).click();
+  await player(page).getByRole('button', { name: 'Пауза' }).click();
+  await page.getByRole('heading', { level: 1 }).click();
+  await page.waitForTimeout(500);
+  await expect(page.locator('.mus-eq')).toHaveCount(0);
+});
+
 test('музыка: по кругу, пауза, закрытая панель не глушит, после паузы страница молчит', async ({ page }) => {
   await page.goto('/p5x/heroes/');
   await page.getByRole('button', { name: 'Музыка' }).click();
@@ -124,6 +142,14 @@ test.describe('вход с занавесом', () => {
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Бархатная комната' })).toBeVisible();
     await expect(page.locator('#welcome')).toBeHidden();
+  });
+  test('на медленном компьютере коридор не растягивается', async ({ page }) => {
+    await page.addInitScript(() => { window.requestAnimationFrame = (f) => window.setTimeout(() => f(performance.now()), 250); });
+    await page.goto('/');
+    await page.locator('#key').press('Enter');
+    await expect(page.getByRole('button', { name: 'Пропустить' })).toBeFocused();
+    await page.keyboard.down('ArrowUp');
+    await expect(page.locator('.talk')).toBeVisible({ timeout: 9000 });
   });
   test('ключ можно дотащить мышью, мимо замка он возвращается', async ({ page }) => {
     await page.goto('/');

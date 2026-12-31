@@ -117,14 +117,15 @@ async function walk(): Promise<void> {
   let at = 0, push = 0, last = performance.now(), foot = 0, x = 0, y = 0;
   await new Promise<void>((ok) => {
     const tick = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
+      /* Редкие кадры не замедляют шаг: длинный промежуток проходим короткими отрезками. */
+      const dt = Math.min((now - last) / 1000, 0.5), parts = Math.ceil(dt / 0.05), d = dt / parts;
       last = now;
       if (held) push = 1;
       /* Сам по себе идёт не спеша, с колесом, пальцем или стрелкой быстрее. */
-      if (at < WAY) {
+      for (let i = 0; i < parts && at < WAY; i++) {
         const slow = Math.min(1, (WAY - at) / 500 + 0.08);
-        at = Math.min(WAY, at + (430 + push * 1900) * slow * dt);
-        push *= 0.06 ** dt;
+        at = Math.min(WAY, at + (430 + push * 1900) * slow * d);
+        push = held ? 1 : push * 0.06 ** d;
         if (at - foot > 330) { foot = at; sound('step'); }
       }
       x += (look.x - x) * Math.min(1, dt * 5);
